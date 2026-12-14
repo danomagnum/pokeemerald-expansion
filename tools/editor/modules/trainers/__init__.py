@@ -10,11 +10,13 @@ Gyms are an editor-only grouping kept in tools/editor/gyms_frlg.json: each gym h
 type, and every Pokemon of its trainers should share that type.
 """
 
+import glob
 import json
 import os
 import re
 
-from shared import (ROOT, ai_flags, aliases, const_of, define_value, items, label_of, load_json, moves, read_text,
+from shared import (MAPS_DIR, ROOT, ai_flags, aliases, const_of, define_value, items, kanto_maps, label_of, load_json,
+                    moves, read_text,
                     species, species_aliases, trainer_constants, type_names, write_text_atomic)
 
 TITLE = 'Trainers'
@@ -186,6 +188,71 @@ def format_ivs(text):
     return str(values.pop()) if len(values) == 1 else ' / '.join('%d %s' % (ivs[s], s) for s in STATS)
 
 
+def trainer_locations():
+    """{'TRAINER_X': 'Route 3'}: the map whose scripts battle each trainer.
+
+    A trainer's map is the one with an object event running a script that battles them, or
+    whose scripts.inc names them. Shared scripts (data/scripts/trainers_frlg.inc) are matched
+    to a map by their label prefix (Route3_EventScript_Ben -> Route3_Frlg). Rematch trainers
+    (TRAINER_X_2, _3, ...) go with TRAINER_X."""
+    maps = {m['name']: m['label'] for m in kanto_maps()}
+    label_trainers = {}
+    files = glob.glob(os.path.join(MAPS_DIR, '*', 'scripts.inc')) + glob.glob(os.path.join(ROOT, 'data', 'scripts', '*.inc'))
+    for path in files:
+        current = None
+        for line in read_text(path).split('\n'):
+            m = re.match(r'^(\w+)::?', line)
+            if m:
+                current = m.group(1)
+                continue
+            if current and 'TRAINER_' in line:
+                label_trainers.setdefault(current, []).extend(re.findall(r'\bTRAINER_\w+', line))
+    loc = {}
+    for name in maps:
+        try:
+            events = load_json(os.path.join(MAPS_DIR, name, 'map.json')).get('object_events', [])
+        except (OSError, ValueError):
+            continue
+        for ev in events:
+            for t in label_trainers.get(ev.get('script', ''), []):
+                loc.setdefault(t, name)
+    for name in maps:
+        path = os.path.join(MAPS_DIR, name, 'scripts.inc')
+        if os.path.exists(path):
+            for t in re.findall(r'\bTRAINER_\w+', read_text(path)):
+                loc.setdefault(t, name)
+    by_prefix = {re.sub(r'_Frlg$', '', n): n for n in maps}
+    for label, trainers in label_trainers.items():
+        name = by_prefix.get(label.split('_EventScript')[0])
+        if name:
+            for t in trainers:
+                loc.setdefault(t, name)
+    out = {t: maps[n] for t, n in loc.items()}
+    return out
+
+
+def location_of(tid, locations):
+    while tid not in locations:
+        m = re.match(r'(.*)_\d+$', tid)
+        if not m:
+            return ''
+        tid = m.group(1)
+    return locations[tid]
+
+
+def area_of(location):
+    """'SSAnne 1F Room 2' -> 'SSAnne', 'Rock Tunnel B1F' -> 'Rock Tunnel': a location without its floor or room."""
+    words = location.split()
+    while len(words) > 1:
+        if len(words) > 2 and words[-2] == 'Room' and words[-1].isdigit():
+            del words[-2:]
+        elif re.fullmatch(r'B?\d+F|Corridor|Deck', words[-1]):
+            words.pop()
+        else:
+            break
+    return ' '.join(words)
+
+
 def gyms():
     try:
         return load_json(GYMS_FILE).get('gyms', [])
@@ -219,8 +286,11 @@ def load():
     for g in gyms():
         for tid in g.get('trainers', []):
             member[tid] = g['name']
+    locations = trainer_locations()
     for t in trainers:
         t['gym'] = member.get(t['id'], '')
+        t['location'] = location_of(t['id'], locations)
+        t['area'] = area_of(t['location'])
     return {'gyms': [{'name': g['name'], 'type': g.get('type', '')} for g in gyms()], 'trainers': trainers}
 
 

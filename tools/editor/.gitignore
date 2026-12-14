@@ -1,2 +1,4 @@
 __pycache__/
 *.tmp
+# The repo ignores *.js; the editor needs its own.
+!*.js

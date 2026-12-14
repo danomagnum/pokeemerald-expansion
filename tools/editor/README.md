@@ -88,9 +88,20 @@ whose value didn't change keeps its original text (so `- Faint Attack` stays
 doesn't edit (Ability, Nature, EVs, nicknames, Mugshot, …) are shown and kept
 as they are.
 
-The sidebar groups gym trainers under their gym, then everyone else under
-"Other trainers". Search by name, class, `TRAINER_` constant, number or
-Pokémon. Click a gym's header to rename it, set its type, or delete it (only
+"Group by" at the top of the sidebar switches between two lists:
+
+- **Location** (default): every trainer under the place they're battled,
+  with the floors and rooms of one place together (Mt Moon, SS Anne, Silph
+  Co) and the floor shown next to the name. Rematches (`TRAINER_X_2`, `_3`, …)
+  sit with the first battle. Trainers no map script battles (unused ones in
+  vanilla FRLG) are listed last. The place comes from the map scripts: the
+  map whose object event or `scripts.inc` battles the trainer, or for the
+  shared `data/scripts/trainers_frlg.inc` the map in the script's label
+  (`Route3_EventScript_Ben`).
+- **Gym**: gym trainers under their gym, then everyone else under "Other
+  trainers".
+
+Search by name, class, place, `TRAINER_` constant, number or Pokémon. Click a gym's header to rename it, set its type, or delete it (only
 when empty); "+ New gym" adds one, and a trainer joins a gym with the Gym
 field on their page. Any Pokémon in a gym that doesn't share the gym's type
 is flagged, with a count in the sidebar.

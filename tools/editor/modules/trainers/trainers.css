@@ -40,3 +40,8 @@
 [data-module="trainers"] .cardHead label { font-size: 13px; display: flex; gap: 4px; align-items: center; }
 [data-module="trainers"] table.party input.ivs { width: 90px; }
 [data-module="trainers"] table.party td .note { font-size: 11px; max-width: 160px; }
+[data-module="trainers"] .groupBy { margin-top: 8px; display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+[data-module="trainers"] .groupBy button { padding: 2px 10px; font-size: 12px; }
+[data-module="trainers"] .groupBy button.sel { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+[data-module="trainers"] .trn .where { color: var(--muted); font-size: 11px; }
+[data-module="trainers"] .grp.plain .name { flex: 1; }
