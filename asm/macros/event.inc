@@ -784,6 +784,13 @@
 
 	NO_MUSIC = FALSE
 
+	@ Sets VAR_RESULT to how many times the player has beaten the trainer (0 if never).
+	@ Needs OW_TRAINER_BATTLE_COUNT for counts above 1. Uses VAR_0x8004.
+	.macro gettrainerbattlecount trainer:req
+	setvar VAR_0x8004, \trainer
+	specialvar VAR_RESULT, GetTrainerBattleCount_Special
+	.endm
+
 	@ Starts a single trainer battle. Takes a trainer, intro text, loss text, and an optional event script.
 	@ When used with an event script, you can also pass in an optional flag to disable music
 	.macro trainerbattle_single trainer:req, intro_text:req, lose_text:req, event_script=NULL, music=TRUE

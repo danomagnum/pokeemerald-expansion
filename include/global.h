@@ -295,6 +295,9 @@ struct SaveBlock3
     u8 dexNavSearchLevels[NUM_SPECIES];
 #endif
     u8 dexNavChain;
+#if OW_TRAINER_BATTLE_COUNT
+    u8 trainerBattleCount[MAX_TRAINERS_COUNT];
+#endif
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif

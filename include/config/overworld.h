@@ -155,6 +155,11 @@
 // Trainer Rematches
 #define OW_REMATCH_BADGE_COUNT      5 // Number of badges necessary before the match call or vs seeker features allow rematches
 
+// Trainer battle count and repeat battles
+#define OW_TRAINER_BATTLE_COUNT     TRUE // Saves how many times the player has beaten each trainer (1 byte per trainer in SaveBlock3, capped at 255). Read it in scripts with gettrainerbattlecount.
+#define OW_TRAINER_LEVELS_PER_WIN   1    // Each win over a trainer raises their Pokémon this many levels in later battles (max level 100). Prize money follows the raised level. 0 turns it off. Needs OW_TRAINER_BATTLE_COUNT.
+#define OW_REPEAT_TRAINER_BATTLES   TRUE // Talking to a trainer you already beat starts another battle with them. Their first-win script (badges, rewards) does not run again; the script continues after the trainerbattle line instead.
+
 // Ambient Cries
 // Constants
 #define OW_AMBIENT_CRIES_NONE           0   // Do not play ambient cries.

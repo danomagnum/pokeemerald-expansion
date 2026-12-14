@@ -1220,6 +1220,26 @@ static void BattleSetup_ConfigureApproachingTrainerBattle(TrainerBattleParameter
     return;
 }
 
+#if OW_REPEAT_TRAINER_BATTLES
+// Only ordinary talk-to trainers (trainerbattle_single / trainerbattle_double).
+// Scripted battles (no_intro, early rival, two trainers, rematch macros) keep the old behaviour.
+static bool32 CanRepeatTrainerBattle(TrainerBattleParameter *battleParams)
+{
+    if (!battleParams->params.facePlayer
+     || battleParams->params.isRematch
+     || battleParams->params.continueScript
+     || battleParams->params.skipFlagCheck
+     || battleParams->params.earlyRival
+     || battleParams->params.opponentB != TRAINER_NONE)
+        return FALSE;
+#if FREE_MATCH_CALL == FALSE
+    if (ShouldTryRematchBattleForTrainerId(battleParams->params.opponentA))
+        return FALSE;
+#endif
+    return TRUE;
+}
+#endif
+
 static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battleParams, struct ScriptStack *scrStack)
 {
     SetMapVarsToTrainerA();
@@ -1229,6 +1249,16 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
     PUSH_IF_SET(EventSnippet_RevealTrainer, battleParams->params.facePlayer)
 
     bool32 isTrainerDefeated = !battleParams->params.skipFlagCheck && GetTrainerFlag();
+    bool32 isRepeatBattle = FALSE;
+
+#if OW_REPEAT_TRAINER_BATTLES
+    // A beaten trainer you talk to battles again, unless a VS Seeker rematch is waiting
+    if (isTrainerDefeated && CanRepeatTrainerBattle(battleParams))
+    {
+        isTrainerDefeated = FALSE;
+        isRepeatBattle = TRUE;
+    }
+#endif
 
     if ((isTrainerDefeated && !battleParams->params.isRematch)
     || (!IsTrainerReadyForRematch() && battleParams->params.isRematch)) {
@@ -1258,7 +1288,8 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
     PUSH_IF_SET(EventSnippet_SetTrainerFacingDirection, battleParams->params.facePlayer);
     PUSH_IF_SET(EventSnippet_ShowTrainerIntroMsg, battleParams->params.introTextA)
     PUSH_IF_ELSE(EventSnippet_DoRematchTrainerBattle, EventSnippet_DoTrainerBattle, battleParams->params.isRematch)
-    PUSH_IF_ELSE(EventSnippet_GotoPostBattleScript, EventSnippet_EndTrainerBattle, battleParams->params.continueScript)
+    // A repeat battle skips the trainer's first-win script and continues after trainerbattle
+    PUSH_IF_ELSE(EventSnippet_GotoPostBattleScript, EventSnippet_EndTrainerBattle, battleParams->params.continueScript || isRepeatBattle)
 
     return;
 }
@@ -1418,15 +1449,60 @@ bool8 GetTrainerFlag(void)
         return FlagGet(GetTrainerAFlag());
 }
 
+// How many times the player has beaten this trainer. Saves from before the
+// count existed have only the defeated flag, which counts as one win.
+u32 GetTrainerBattleCount(u16 trainerId)
+{
+#if OW_TRAINER_BATTLE_COUNT
+    if (trainerId < MAX_TRAINERS_COUNT && gSaveBlock3Ptr->trainerBattleCount[trainerId] != 0)
+        return gSaveBlock3Ptr->trainerBattleCount[trainerId];
+#endif
+    return HasTrainerBeenFought(trainerId) ? 1 : 0;
+}
+
+// Levels added to this trainer's Pokémon for the player's past wins over them
+u32 GetTrainerLevelBonus(u16 trainerId)
+{
+#if OW_TRAINER_BATTLE_COUNT && OW_TRAINER_LEVELS_PER_WIN > 0
+    return min(GetTrainerBattleCount(trainerId) * OW_TRAINER_LEVELS_PER_WIN, MAX_LEVEL);
+#else
+    return 0;
+#endif
+}
+
+// gettrainerbattlecount: trainer in VAR_0x8004, count returned in VAR_RESULT
+u16 GetTrainerBattleCount_Special(void)
+{
+    return GetTrainerBattleCount(gSpecialVar_0x8004);
+}
+
+// Call before the trainer's defeated flag is set for this win.
+static void IncrementTrainerBattleCount(u16 trainerId)
+{
+#if OW_TRAINER_BATTLE_COUNT
+    u32 count;
+
+    if (trainerId == TRAINER_NONE || trainerId >= MAX_TRAINERS_COUNT)
+        return;
+    count = GetTrainerBattleCount(trainerId) + 1;
+    gSaveBlock3Ptr->trainerBattleCount[trainerId] = min(count, 255);
+#endif
+}
+
 static void SetBattledTrainersFlags(void)
 {
     if (TRAINER_BATTLE_PARAM.opponentB != 0)
+    {
+        IncrementTrainerBattleCount(TRAINER_BATTLE_PARAM.opponentB);
         FlagSet(GetTrainerBFlag());
+    }
+    IncrementTrainerBattleCount(TRAINER_BATTLE_PARAM.opponentA);
     FlagSet(GetTrainerAFlag());
 }
 
 static void UNUSED SetBattledTrainerFlag(void)
 {
+    IncrementTrainerBattleCount(TRAINER_BATTLE_PARAM.opponentA);
     FlagSet(GetTrainerAFlag());
 }
 
@@ -2171,7 +2247,10 @@ static void HandleRematchVarsOnBattleEnd(void)
         ClearRematchMovementByTrainerId();
 
     ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
-    SetBattledTrainersFlags();
+    // The caller already ran SetBattledTrainersFlags (which also counts the win)
+    if (TRAINER_BATTLE_PARAM.opponentB != 0)
+        FlagSet(GetTrainerBFlag());
+    FlagSet(GetTrainerAFlag());
 }
 
 void ShouldTryGetTrainerScript(void)
@@ -2240,7 +2319,14 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
     ScriptContext_Stop();
 }
 
+static void CreateNPCTrainerPartyWithLevelBonus(struct Pokemon *party, const struct Trainer *trainer, u32 levelBonus);
+
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
+{
+    CreateNPCTrainerPartyWithLevelBonus(party, trainer, 0);
+}
+
+static void CreateNPCTrainerPartyWithLevelBonus(struct Pokemon *party, const struct Trainer *trainer, u32 levelBonus)
 {
     s32 i;
     u8 monsCount;
@@ -2257,6 +2343,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     u32 monIndices[monsCount];
     struct TrainerGenerator *trainerGen = AllocZeroed(sizeof(struct TrainerGenerator));
     MakeTrainerGenerator(trainerGen, trainer);
+    trainerGen->levelBonus = levelBonus;
     DoTrainerPartyPool(trainer, monIndices, monsCount, gBattleTypeFlags);
 
     for (i = 0; i < monsCount; i++)
@@ -2269,9 +2356,11 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    u32 levelBonus = GetTrainerLevelBonus(trainerNum);
+
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
-        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        CreateNPCTrainerPartyWithLevelBonus(party, GetTrainerStructFromId(trainerNum), levelBonus);
         return;
     }
 
@@ -2284,7 +2373,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     tempTrainer.poolSize = origTrainer->poolSize;
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
-    CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    CreateNPCTrainerPartyWithLevelBonus(party, (const struct Trainer *)(&tempTrainer), levelBonus);
 }
 
 void CreateTrainerPartyForPlayer(void)
