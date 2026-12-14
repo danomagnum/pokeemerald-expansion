@@ -13,58 +13,6 @@ CeruleanCity_EventScript_BlockExits::
 	setobjectxyperm LOCALID_CERULEAN_LASS, 27, 31
 	return
 
-CeruleanCity_EventScript_RivalTriggerLeft::
-	lockall
-	setvar VAR_TEMP_1, 0
-	goto CeruleanCity_EventScript_Rival
-	end
-
-CeruleanCity_EventScript_RivalTriggerMid::
-	lockall
-	setvar VAR_TEMP_1, 1
-	setobjectxyperm LOCALID_CERULEAN_RIVAL, 23, 0
-	goto CeruleanCity_EventScript_Rival
-	end
-
-CeruleanCity_EventScript_RivalTriggerRight::
-	lockall
-	setvar VAR_TEMP_1, 2
-	setobjectxyperm LOCALID_CERULEAN_RIVAL, 24, 0
-	goto CeruleanCity_EventScript_Rival
-	end
-
-CeruleanCity_EventScript_Rival::
-	textcolor NPC_TEXT_COLOR_MALE
-	setvar VAR_MAP_SCENE_ROUTE22, 2
-	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
-	addobject LOCALID_CERULEAN_RIVAL
-	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalEnter
-	waitmovement 0
-	msgbox CeruleanCity_Text_RivalIntro
-	setvar VAR_LAST_TALKED, LOCALID_CERULEAN_RIVAL
-	call_if_eq VAR_STARTER_MON, 2, CeruleanCity_EventScript_RivalSquirtle
-	call_if_eq VAR_STARTER_MON, 1, CeruleanCity_EventScript_RivalBulbasaur
-	call_if_eq VAR_STARTER_MON, 0, CeruleanCity_EventScript_RivalCharmander
-	famechecker FAMECHECKER_BILL, 0
-	msgbox CeruleanCity_Text_RivalPostBattle
-	closemessage
-	playbgm MUS_RG_RIVAL_EXIT, 0
-	call_if_eq VAR_TEMP_1, 0, CeruleanCity_EventScript_RivalStartExit
-	call_if_eq VAR_TEMP_1, 1, CeruleanCity_EventScript_RivalStartExit
-	call_if_eq VAR_TEMP_1, 2, CeruleanCity_EventScript_RivalStartExitRight
-	msgbox CeruleanCity_Text_OhRightLittlePresentAsFavor
-	setvar VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1
-	setflag FLAG_GOT_FAME_CHECKER
-	giveitem ITEM_FAME_CHECKER
-	msgbox CeruleanCity_Text_ExplainFameCheckerSmellYa
-	closemessage
-	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalExit
-	waitmovement 0
-	fadedefaultbgm
-	removeobject LOCALID_CERULEAN_RIVAL
-	releaseall
-	end
-
 CeruleanCity_EventScript_RivalSquirtle::
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_SQUIRTLE, CeruleanCity_Text_RivalDefeat
 	return
@@ -75,18 +23,6 @@ CeruleanCity_EventScript_RivalBulbasaur::
 
 CeruleanCity_EventScript_RivalCharmander::
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_CHARMANDER, CeruleanCity_Text_RivalDefeat
-	return
-
-CeruleanCity_EventScript_RivalStartExit::
-	applymovement LOCALID_PLAYER, CeruleanCity_Movement_PlayerWatchRivalExit
-	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalStartExit
-	waitmovement 0
-	return
-
-CeruleanCity_EventScript_RivalStartExitRight::
-	applymovement LOCALID_PLAYER, CeruleanCity_Movement_PlayerWatchRivalExitRight
-	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalStartExitRight
-	waitmovement 0
 	return
 
 CeruleanCity_Movement_PlayerWatchRivalExit::
