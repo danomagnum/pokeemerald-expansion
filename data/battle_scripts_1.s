@@ -4982,6 +4982,7 @@ BattleScript_SilphScopeUnveiled::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_SILPHSCOPEUNVEILED
 	waitstate
+BattleScript_GhostUnveiled::
 	playanimation BS_OPPONENT1, B_ANIM_SILPH_SCOPED
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_GHOSTWASMAROWAK

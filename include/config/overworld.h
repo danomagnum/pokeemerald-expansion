@@ -155,6 +155,9 @@
 // Trainer Rematches
 #define OW_REMATCH_BADGE_COUNT      5 // Number of badges necessary before the match call or vs seeker features allow rematches
 
+// Pokémon Tower ghosts
+#define OW_SILPH_SCOPE_REQUIRED     FALSE // If FALSE, Pokémon Tower ghosts are identified without the SILPH SCOPE: wild ghosts are normal encounters and the MAROWAK ghost is unveiled when the battle starts.
+
 // Field moves without the move
 #define OW_STRENGTH_MIN_ATTACK      100  // A party Pokémon whose Attack stat is above this can push boulders without knowing Strength.
 

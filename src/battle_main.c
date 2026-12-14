@@ -3337,10 +3337,13 @@ static void DoBattleIntro(void)
     case BATTLE_INTRO_STATE_WAIT_FOR_WILD_BATTLE_TEXT:
         if (!IsBattlerMarkedForControllerExec(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
         {
-            if (HasAnyBattleFlags(BATTLE_TYPE_GHOST) && CheckBagHasItem(ITEM_SILPH_SCOPE, 1))
+            if (HasAnyBattleFlags(BATTLE_TYPE_GHOST) && CanIdentifyGhosts())
             {
                 gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-                BattleScriptExecute(BattleScript_SilphScopeUnveiled);
+                if (CheckBagHasItem(ITEM_SILPH_SCOPE, 1))
+                    BattleScriptExecute(BattleScript_SilphScopeUnveiled);
+                else
+                    BattleScriptExecute(BattleScript_GhostUnveiled); // no "SILPH SCOPE unveiled…" line
             }
             gBattleStruct->eventState.battleIntro++;
         }

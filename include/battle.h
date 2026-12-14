@@ -1284,9 +1284,15 @@ static inline void SetHealAmount(enum BattlerId battler, s32 value)
     gBattleStruct->passiveHpUpdate[battler] = -1 * value;
 }
 
+// TRUE if ghosts can be identified: the player has the SILPH SCOPE, or OW_SILPH_SCOPE_REQUIRED is off
+static inline bool32 CanIdentifyGhosts(void)
+{
+    return !OW_SILPH_SCOPE_REQUIRED || CheckBagHasItem(ITEM_SILPH_SCOPE, 1);
+}
+
 static inline bool32 IsGhostBattleWithoutScope(void)
 {
-    return (gBattleTypeFlags & BATTLE_TYPE_GHOST) && !CheckBagHasItem(ITEM_SILPH_SCOPE, 1);
+    return (gBattleTypeFlags & BATTLE_TYPE_GHOST) && !CanIdentifyGhosts();
 }
 
 #endif // GUARD_BATTLE_H
