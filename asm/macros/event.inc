@@ -3047,6 +3047,14 @@
 	.endm
 
 	@ Sets the 'defeated' flag for all trainers in the specified gym.
+	@ Kicks the player out of the gym unless every party Pokémon has this type.
+	@ Uses VAR_0x8004 and VAR_RESULT.
+	.macro check_gym_type type:req
+	setvar VAR_0x8004, \type
+	specialvar VAR_RESULT, CheckPartyMatchesGymType
+	goto_if_eq VAR_RESULT, FALSE, EventScript_GymTypeRestriction
+	.endm
+
 	.macro set_gym_trainers_frlg gym:req
 	setvar VAR_0x8008, \gym
 	call Common_EventScript_SetGymTrainers_Frlg

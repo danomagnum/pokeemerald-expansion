@@ -1,4 +1,5 @@
 PewterCity_Gym_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PewterCity_Gym_OnFrame_TypeCheck
 	.byte 0
 
 PewterCity_Gym_EventScript_Brock::
@@ -200,3 +201,13 @@ PewterCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+
+@ Runs once each time you enter (VAR_TEMP_F resets on every map change)
+PewterCity_Gym_OnFrame_TypeCheck:
+	map_script_2 VAR_TEMP_F, 0, PewterCity_Gym_EventScript_TypeCheck
+	.2byte 0
+
+PewterCity_Gym_EventScript_TypeCheck::
+	setvar VAR_TEMP_F, 1
+	check_gym_type TYPE_ROCK
+	end

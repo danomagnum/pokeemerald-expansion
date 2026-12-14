@@ -4,6 +4,7 @@
 .equ TRASH_CAN_ID,       VAR_0x8008
 
 VermilionCity_Gym_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, VermilionCity_Gym_OnFrame_TypeCheck
 	map_script MAP_SCRIPT_ON_LOAD, VermilionCity_Gym_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, VermilionCity_Gym_OnTransition
 	.byte 0
@@ -419,3 +420,13 @@ VermilionCity_Gym_Text_OnlyTrashLocksWereReset::
 	.string "Hey!\n"
 	.string "The electric locks were reset!$"
 
+
+@ Runs once each time you enter (VAR_TEMP_F resets on every map change)
+VermilionCity_Gym_OnFrame_TypeCheck:
+	map_script_2 VAR_TEMP_F, 0, VermilionCity_Gym_EventScript_TypeCheck
+	.2byte 0
+
+VermilionCity_Gym_EventScript_TypeCheck::
+	setvar VAR_TEMP_F, 1
+	check_gym_type TYPE_ELECTRIC
+	end

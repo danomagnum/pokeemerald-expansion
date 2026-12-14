@@ -27,6 +27,8 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "pokemon.h"
+#include "battle_main.h"
+#include "string_util.h"
 #include "safari_zone.h"
 #include "script.h"
 #include "secret_base.h"
@@ -1427,4 +1429,62 @@ void HandleBoulderActivateVictoryRoadSwitch(u16 x, u16 y)
             }
         }
     }
+}
+
+// Gym type restriction (each Kanto gym's map script calls these on entry).
+// Every non-egg party Pokémon must have the gym's type as one of its types.
+// Type in VAR_0x8004. Returns TRUE if the party may stay; otherwise buffers the
+// type name in gStringVar1 for the guide's message.
+bool8 CheckPartyMatchesGymType(void)
+{
+    u32 i;
+    enum Type type = gSpecialVar_0x8004;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+
+        if (species == SPECIES_NONE || GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+            continue;
+        if (GetSpeciesType(species, 0) != type && GetSpeciesType(species, 1) != type)
+        {
+            StringCopy(gStringVar1, gTypesInfo[type].name);
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+// Sends the player back out the gym door: through the warp they stand on if it
+// leads off the map, otherwise through the map's first warp that does.
+void WarpOutOfGym(void)
+{
+    s32 i;
+    s8 warpEventId;
+    struct MapPosition position;
+    const struct WarpEvent *warps = gMapHeader.events->warps;
+
+    GetPlayerPosition(&position);
+    warpEventId = GetWarpEventAtMapPosition(&gMapHeader, &position);
+    if (warpEventId != WARP_ID_NONE
+     && warps[warpEventId].mapGroup == gSaveBlock1Ptr->location.mapGroup
+     && warps[warpEventId].mapNum == gSaveBlock1Ptr->location.mapNum)
+        warpEventId = WARP_ID_NONE;
+
+    for (i = 0; warpEventId == WARP_ID_NONE && i < gMapHeader.events->warpCount; i++)
+    {
+        if (warps[i].mapGroup != gSaveBlock1Ptr->location.mapGroup
+         || warps[i].mapNum != gSaveBlock1Ptr->location.mapNum)
+        {
+            warpEventId = i;
+            position.x = warps[i].x + MAP_OFFSET;
+            position.y = warps[i].y + MAP_OFFSET;
+        }
+    }
+    if (warpEventId == WARP_ID_NONE)
+        return;
+
+    SetupWarp(&gMapHeader, warpEventId, &position);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
 }
