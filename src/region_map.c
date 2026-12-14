@@ -1421,7 +1421,19 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
 }
 
+static u8 GetMapsecTypeFromFlags(mapsec_u16_t mapSecId);
+
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
+{
+    u8 type = GetMapsecTypeFromFlags(mapSecId);
+
+    // OW_FLY_ALL_LOCATIONS: towns count as visited
+    if (OW_FLY_ALL_LOCATIONS && type == MAPSECTYPE_CITY_CANTFLY)
+        type = MAPSECTYPE_CITY_CANFLY;
+    return type;
+}
+
+static u8 GetMapsecTypeFromFlags(mapsec_u16_t mapSecId)
 {
     switch (mapSecId)
     {

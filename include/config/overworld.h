@@ -155,6 +155,9 @@
 // Trainer Rematches
 #define OW_REMATCH_BADGE_COUNT      5 // Number of badges necessary before the match call or vs seeker features allow rematches
 
+// Fly
+#define OW_FLY_ALL_LOCATIONS        TRUE  // If TRUE, every town on the Fly map can be flown to without visiting it first.
+
 // Pokémon Tower ghosts
 #define OW_SILPH_SCOPE_REQUIRED     FALSE // If FALSE, Pokémon Tower ghosts are identified without the SILPH SCOPE: wild ghosts are normal encounters and the MAROWAK ghost is unveiled when the battle starts.
 
