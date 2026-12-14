@@ -1435,6 +1435,27 @@ void HandleBoulderActivateVictoryRoadSwitch(u16 x, u16 y)
 // Every non-egg party Pokémon must have the gym's type as one of its types.
 // Type in VAR_0x8004. Returns TRUE if the party may stay; otherwise buffers the
 // type name in gStringVar1 for the guide's message.
+static bool32 MonHasType(struct Pokemon *mon, enum Type type)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES);
+    return GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type;
+}
+
+// Slot of the first non-egg party Pokémon with the type in VAR_0x8004, or PARTY_SIZE if none.
+u16 GetFirstPartyMonOfType(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG) && MonHasType(mon, gSpecialVar_0x8004))
+            return i;
+    }
+    return PARTY_SIZE;
+}
+
 bool8 CheckPartyMatchesGymType(void)
 {
     u32 i;
@@ -1442,11 +1463,11 @@ bool8 CheckPartyMatchesGymType(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
 
-        if (species == SPECIES_NONE || GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
             continue;
-        if (GetSpeciesType(species, 0) != type && GetSpeciesType(species, 1) != type)
+        if (!MonHasType(mon, type))
         {
             StringCopy(gStringVar1, gTypesInfo[type].name);
             return FALSE;

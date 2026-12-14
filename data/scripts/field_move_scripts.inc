@@ -1,7 +1,9 @@
-@ Interact with cuttable tree
+@ Interact with cuttable tree: any Grass-type Pokémon in the party can cut it
+@ (no need to know CUT or have the badge)
 EventScript_CutTree::
 	lockall
-	checkfieldmove FIELD_MOVE_CUT, TRUE
+	setvar VAR_0x8004, TYPE_GRASS
+	specialvar VAR_RESULT, GetFirstPartyMonOfType
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	setfieldeffectargument 0, VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -53,7 +55,8 @@ Text_MonUsedFieldMove:
 
 Text_CantCut:
 	.string "This tree looks like it can be\n"
-	.string "CUT down!$"
+	.string "CUT down!\p"
+	.string "A GRASS-type POKéMON could cut this.$"
 
 @ Use rock smash from party menu
 EventScript_UseRockSmash::
