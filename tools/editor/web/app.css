@@ -1,0 +1,52 @@
+/* Shared look for every editor tab. Module-specific styles live next to the module. */
+:root {
+  --bg: #f4f5f7; --panel: #fff; --text: #1d2330; --muted: #6b7280; --line: #dfe2e8;
+  --accent: #2f6fde; --accent-soft: #e6eefc; --danger: #c43d3d; --warn: #b26b00; --ok: #23824a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+header .spacer { flex: 1; }
+#tabs { display: flex; gap: 2px; }
+#tabs a { padding: 6px 12px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+#tabs a:hover { background: #f0f2f5; }
+#tabs a.sel { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#tabs a .dirtyDot { color: var(--warn); margin-left: 4px; }
+#status { color: var(--muted); }
+#status.error { color: var(--danger); }
+#status.ok { color: var(--ok); }
+#modules { flex: 1; display: flex; min-height: 0; }
+.module { flex: 1; display: none; min-height: 0; min-width: 0; }
+.module.active { display: flex; }
+.moduleError { padding: 24px; color: var(--danger); }
+
+button { font: inherit; padding: 5px 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; cursor: pointer; color: var(--text); }
+button:hover { border-color: #b8bec9; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:disabled { opacity: .5; cursor: default; }
+button.danger { color: var(--danger); }
+button.link { border: none; background: none; color: var(--accent); padding: 2px 4px; }
+input, select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--text); }
+input.bad { border-color: var(--danger); background: #fdf1f1; }
+input.num { width: 56px; }
+
+/* Segmented buttons, e.g. sub-views inside a module */
+.segmented { display: flex; }
+.segmented button { border-radius: 0; }
+.segmented button:first-child { border-radius: 6px 0 0 6px; }
+.segmented button:last-child { border-radius: 0 6px 6px 0; }
+.segmented button + button { border-left: none; }
+.segmented button.sel { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* Common building blocks */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+.note { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+.warn { color: var(--warn); font-size: 12px; margin-top: 4px; }
+table { border-collapse: collapse; }
+th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 3px 8px 3px 0; }
+td { padding: 3px 8px 3px 0; vertical-align: middle; }
+.types { white-space: nowrap; }
+.type { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px; color: #fff; margin-right: 2px; text-transform: uppercase; letter-spacing: .3px; }
+.errors { margin: 0 0 12px; padding: 10px 14px; background: #fdf1f1; border: 1px solid #f0c9c9; border-radius: 8px; color: var(--danger); }
+.errors ul { margin: 4px 0 0; padding-left: 18px; }

@@ -1,0 +1,42 @@
+/* Trainers tab. Every rule is scoped to this tab. */
+[data-module="trainers"] aside { width: 280px; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+[data-module="trainers"] #trainers-list { flex: 1; overflow-y: auto; }
+[data-module="trainers"] .grp { padding: 8px 12px 4px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; border-top: 1px solid var(--line); background: #fafbfc; }
+[data-module="trainers"] .grp .name { flex: 1; }
+[data-module="trainers"] .trn { padding: 4px 12px; display: flex; gap: 6px; cursor: pointer; }
+[data-module="trainers"] .trn .name { flex: 1; }
+[data-module="trainers"] .trn .tags { font-size: 11px; color: var(--muted); white-space: nowrap; }
+[data-module="trainers"] .grp:hover, [data-module="trainers"] .trn:hover { background: #f0f2f6; }
+[data-module="trainers"] .grp.sel, [data-module="trainers"] .trn.sel { background: var(--accent-soft); }
+[data-module="trainers"] .badMark { color: var(--warn); font-weight: 600; }
+[data-module="trainers"] .addGrp { padding: 10px; border-top: 1px solid var(--line); }
+[data-module="trainers"] #trainers-main { flex: 1; overflow: auto; padding: 16px 24px 60px; }
+[data-module="trainers"] .titleRow { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+[data-module="trainers"] .titleRow h2 { margin: 0; font-size: 20px; }
+[data-module="trainers"] .titleRow .sub { color: var(--muted); }
+[data-module="trainers"] .titleRow .spacer { flex: 1; }
+[data-module="trainers"] .cardHead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+[data-module="trainers"] .cardHead h3 { margin: 0; font-size: 15px; }
+[data-module="trainers"] .card h2 { margin: 0 0 10px; font-size: 16px; }
+[data-module="trainers"] table.party td { padding: 4px 6px 4px 0; }
+[data-module="trainers"] table.party td.idx { color: var(--muted); }
+[data-module="trainers"] table.party td.moves { display: grid; grid-template-columns: repeat(2, 140px); gap: 3px; }
+[data-module="trainers"] table.party td.moves input { width: 140px; }
+[data-module="trainers"] table.party input[data-act="species"], [data-module="trainers"] table.party input[data-act="item"] { width: 130px; }
+[data-module="trainers"] tr.offType td { background: #fff6e8; }
+[data-module="trainers"] .warnTxt { color: var(--warn); font-size: 11px; font-weight: 600; }
+[data-module="trainers"] .rowBtns { white-space: nowrap; }
+[data-module="trainers"] .rowBtns button:disabled { opacity: .3; cursor: default; }
+[data-module="trainers"] details.card summary { cursor: pointer; font-weight: 600; }
+[data-module="trainers"] aside .search { padding: 10px; border-bottom: 1px solid var(--line); }
+[data-module="trainers"] aside .search input { width: 100%; }
+[data-module="trainers"] .grp.plain { cursor: default; color: var(--muted); }
+[data-module="trainers"] .grp .count { font-weight: 400; font-size: 12px; }
+[data-module="trainers"] .trn .num { color: var(--muted); font-size: 11px; width: 26px; text-align: right; font-variant-numeric: tabular-nums; }
+[data-module="trainers"] .fields { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+[data-module="trainers"] .fields label { display: flex; align-items: center; gap: 6px; }
+[data-module="trainers"] .fields.ai label { font-size: 12px; min-width: 180px; }
+[data-module="trainers"] .subhead { margin: 14px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+[data-module="trainers"] .cardHead label { font-size: 13px; display: flex; gap: 4px; align-items: center; }
+[data-module="trainers"] table.party input.ivs { width: 90px; }
+[data-module="trainers"] table.party td .note { font-size: 11px; max-width: 160px; }
