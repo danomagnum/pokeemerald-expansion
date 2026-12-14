@@ -298,6 +298,7 @@ struct SaveBlock3
 #if OW_TRAINER_BATTLE_COUNT
     u8 trainerBattleCount[MAX_TRAINERS_COUNT];
 #endif
+    u8 startMenuHealsUsed; // see OW_START_MENU_HEALS
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif

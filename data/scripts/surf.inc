@@ -1,5 +1,6 @@
+@ Any Pokémon that knows Surf or is Water type can surf; no badge needed
 EventScript_UseSurf::
-	checkfieldmove FIELD_MOVE_SURF
+	specialvar VAR_RESULT, GetPartySurferSlot
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_EndUseSurf
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
@@ -15,8 +16,8 @@ EventScript_EndUseSurf::
 
 EventScript_CurrentTooFast::
 	lockall
-	checkfieldmove FIELD_MOVE_SURF
-	goto_if_eq VAR_RESULT, FALSE, EventScript_CurrentTooFastEndMsg
+	specialvar VAR_RESULT, GetPartySurferSlot
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CurrentTooFastEndMsg
 	playse SE_SELECT
 	msgbox Text_CurrentTooFast
 EventScript_CurrentTooFastEndMsg::

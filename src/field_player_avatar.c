@@ -1614,21 +1614,69 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     }
 }
 
+// Party slot of the Pokémon that uses a field move: the first that knows the
+// move, else the first of the given type. PARTY_SIZE if none can. Eggs never count.
+u32 GetPartyMonForMoveOrType(enum Move move, enum Type type)
+{
+    u32 i;
+    u32 typeSlot = PARTY_SIZE;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 species = GetMonData(mon, MON_DATA_SPECIES);
+
+        if (species == SPECIES_NONE)
+            break;
+        if (GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        if (MonKnowsMove(mon, move))
+            return i;
+        if (typeSlot == PARTY_SIZE && (GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type))
+            typeSlot = i;
+    }
+    return typeSlot;
+}
+
+// Surf: knows Surf, or is Water type
+u16 GetPartySurferSlot(void)
+{
+    return GetPartyMonForMoveOrType(MOVE_SURF, TYPE_WATER);
+}
+
+// Cut trees: knows Cut, or is Grass type
+u16 GetPartyCutterSlot(void)
+{
+    return GetPartyMonForMoveOrType(MOVE_CUT, TYPE_GRASS);
+}
+
+// Strength boulders: knows Strength, else the first with Attack above OW_STRENGTH_MIN_ATTACK
+u16 GetPartyStrengthSlot(void)
+{
+    u32 i;
+    u32 strongSlot = PARTY_SIZE;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            break;
+        if (GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        if (MonKnowsMove(mon, MOVE_STRENGTH))
+            return i;
+        if (strongSlot == PARTY_SIZE && GetMonData(mon, MON_DATA_ATK) > OW_STRENGTH_MIN_ATTACK)
+            strongSlot = i;
+    }
+    return strongSlot;
+}
+
 bool8 PartyHasMonWithSurf(void)
 {
-    u8 i;
-
-    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-    {
-        for (i = 0; i < PARTY_SIZE; i++)
-        {
-            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
-                break;
-            if (MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], MOVE_SURF))
-                return TRUE;
-        }
-    }
-    return FALSE;
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+        return FALSE;
+    return GetPartySurferSlot() != PARTY_SIZE;
 }
 
 bool8 IsPlayerSurfingNorth(void)

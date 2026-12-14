@@ -1,9 +1,7 @@
-@ Interact with cuttable tree: any Grass-type Pokémon in the party can cut it
-@ (no need to know CUT or have the badge)
+@ Interact with cuttable tree: a Pokémon that knows CUT, or any Grass type, can cut it (no badge needed)
 EventScript_CutTree::
 	lockall
-	setvar VAR_0x8004, TYPE_GRASS
-	specialvar VAR_RESULT, GetFirstPartyMonOfType
+	specialvar VAR_RESULT, GetPartyCutterSlot
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	setfieldeffectargument 0, VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -56,7 +54,8 @@ Text_MonUsedFieldMove:
 Text_CantCut:
 	.string "This tree looks like it can be\n"
 	.string "CUT down!\p"
-	.string "A GRASS-type POKéMON could cut this.$"
+	.string "A POKéMON that knows CUT or a\n"
+	.string "GRASS-type POKéMON could cut this.$"
 
 @ Use rock smash from party menu
 EventScript_UseRockSmash::
@@ -239,10 +238,11 @@ Text_CantSmash:
 	.string "It's a rugged rock, but a POKéMON\n"
 	.string "may be able to smash it.$"
 
+@ A Pokémon that knows STRENGTH, or any with Attack above OW_STRENGTH_MIN_ATTACK, can move boulders (no badge needed)
 EventScript_StrengthBoulder::
 	lockall
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
-	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	specialvar VAR_RESULT, GetPartyStrengthSlot
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
 	setfieldeffectargument 0, VAR_RESULT
 	msgbox Text_WantToStrength, MSGBOX_YESNO
@@ -293,7 +293,9 @@ Text_MonUsedStrength:
 
 Text_CantStrength:
 	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.$"
+	.string "may be able to push it aside.\p"
+	.string "A POKéMON that knows STRENGTH or a\n"
+	.string "very strong POKéMON could move this.$"
 
 Text_StrengthActivated:
 	.string "STRENGTH made it possible to move\n"
@@ -492,3 +494,46 @@ Text_MonUsedRockClimb:
 Text_CantRockClimb:
 	.string "The cliff is steep.\n"
 	.string "A Pokémon may be able to climb it.$"
+
+@ Start menu field moves page
+EventScript_StartMenuHeal::
+	lockall
+	call Common_EventScript_OutOfCenterPartyHeal
+	specialvar VAR_RESULT, UseStartMenuHeal
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	goto_if_eq VAR_RESULT, 0, EventScript_StartMenuHealLast
+	goto_if_eq VAR_RESULT, 1, EventScript_StartMenuHealOneLeft
+	msgbox Text_StartMenuHealedManyLeft, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EventScript_StartMenuHealOneLeft:
+	msgbox Text_StartMenuHealedOneLeft, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EventScript_StartMenuHealLast:
+	msgbox Text_StartMenuHealedNoneLeft, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EventScript_StartMenuCantUseHere::
+	lockall
+	msgbox gText_CantUseHere, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_StartMenuHealedManyLeft:
+	.string "Your POKéMON were fully healed.\p"
+	.string "You can HEAL {STR_VAR_1} more times\n"
+	.string "before visiting a POKéMON CENTER.$"
+
+Text_StartMenuHealedOneLeft:
+	.string "Your POKéMON were fully healed.\p"
+	.string "You can HEAL 1 more time\n"
+	.string "before visiting a POKéMON CENTER.$"
+
+Text_StartMenuHealedNoneLeft:
+	.string "Your POKéMON were fully healed.\p"
+	.string "That was your last HEAL. Visit a\n"
+	.string "POKéMON CENTER to recharge it.$"

@@ -69,6 +69,7 @@ struct MultiNameFlyDest
 };
 
 static EWRAM_DATA struct RegionMap *sRegionMap = NULL;
+EWRAM_DATA bool8 gFlyMapFromStartMenu = FALSE; // Fly map opened from the start menu's field moves page
 
 static EWRAM_DATA struct {
     void (*callback)(void);
@@ -2488,10 +2489,15 @@ static void CB_ExitFlyMap(void)
                 SetFlyDestination(tempRegionMap);
                 ReturnToFieldFromFlyMapSelect();
             }
+            else if (gFlyMapFromStartMenu)
+            {
+                SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+            }
             else
             {
                 SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
             }
+            gFlyMapFromStartMenu = FALSE;
             TRY_FREE_AND_SET_NULL(sFlyMap);
             FreeAllWindowBuffers();
         }

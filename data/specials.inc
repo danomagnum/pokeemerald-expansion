@@ -77,6 +77,11 @@ gSpecials::
 	def_special GetTrainerBattleCount_Special
 	def_special CheckPartyMatchesGymType
 	def_special GetFirstPartyMonOfType
+	def_special GetPartySurferSlot
+	def_special GetPartyCutterSlot
+	def_special GetPartyStrengthSlot
+	def_special UseStartMenuHeal
+	def_special ResetStartMenuHeals
 	def_special WarpOutOfGym
 	def_special DoTrainerApproach, waitstate=1
 	def_special PlayTrainerEncounterMusic

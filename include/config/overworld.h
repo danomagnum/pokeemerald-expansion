@@ -155,6 +155,11 @@
 // Trainer Rematches
 #define OW_REMATCH_BADGE_COUNT      5 // Number of badges necessary before the match call or vs seeker features allow rematches
 
+// Field moves without the move
+#define OW_STRENGTH_MIN_ATTACK      100  // A party Pokémon whose Attack stat is above this can push boulders without knowing Strength.
+
+#define OW_START_MENU_HEALS         3    // Uses of HEAL on the start menu's second page before it runs out. Healing at a POKéMON CENTER refills it.
+
 // Trainer battle count and repeat battles
 #define OW_TRAINER_BATTLE_COUNT     TRUE // Saves how many times the player has beaten each trainer (1 byte per trainer in SaveBlock3, capped at 255). Read it in scripts with gettrainerbattlecount.
 #define OW_TRAINER_LEVELS_PER_WIN   1    // Each win over a trainer raises their Pokémon this many levels in later battles (max level 100). Prize money follows the raised level. 0 turns it off. Needs OW_TRAINER_BATTLE_COUNT.

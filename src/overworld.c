@@ -397,6 +397,7 @@ void DoWhiteOut(void)
     else
         RunScriptImmediately(EventScript_WhiteOut);
     HealPlayerParty();
+    ResetStartMenuHeals(); // blacking out sends you to a POKéMON CENTER, which refills HEAL
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
     if (GetSafariZoneFlag())

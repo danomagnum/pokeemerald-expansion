@@ -46,6 +46,8 @@
 #include "window.h"
 #include "union_room.h"
 #include "dexnav.h"
+#include "fldeff.h"
+#include "region_map.h"
 #include "wild_encounter.h"
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
@@ -69,6 +71,10 @@ enum
     MENU_ACTION_PYRAMID_BAG,
     MENU_ACTION_DEBUG,
     MENU_ACTION_DEXNAV,
+    MENU_ACTION_HEAL,
+    MENU_ACTION_FLY,
+    MENU_ACTION_DIG,
+    MENU_ACTION_FLASH,
 };
 
 // Save status
@@ -89,6 +95,9 @@ EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
 EWRAM_DATA static u8 sCurrentStartMenuActions[9] = {0};
+EWRAM_DATA static u8 sStartMenuPage = 0;          // 0 = normal menu, 1 = field moves page (Left/Right swaps)
+EWRAM_DATA static bool8 sStartMenuHasPages = FALSE;
+EWRAM_DATA static u8 sStartMenuFieldMoveAction = 0;
 EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
 
 EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
@@ -111,6 +120,10 @@ static bool8 StartMenuBattlePyramidRetireCallback(void);
 static bool8 StartMenuBattlePyramidBagCallback(void);
 static bool8 StartMenuDebugCallback(void);
 static bool8 StartMenuDexNavCallback(void);
+static bool8 StartMenuHealCallback(void);
+static bool8 StartMenuFieldMoveCallback(void);
+static bool8 StartMenuFieldMoveFadeCallback(void);
+static u32 GetStartMenuActionUser(u8 action);
 
 // Menu callbacks
 static bool8 SaveStartCallback(void);
@@ -188,6 +201,11 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
 };
 
 static const u8 sText_MenuDebug[] = _("DEBUG");
+static const u8 sText_MenuHeal[] = _("HEAL");
+static const u8 sText_MenuFly[] = _("FLY");
+static const u8 sText_MenuDig[] = _("DIG");
+static const u8 sText_MenuFlash[] = _("FLASH");
+static const u8 sStartMenuDisabledColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
 
 static const struct MenuAction sStartMenuItems[] =
 {
@@ -206,6 +224,10 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_PYRAMID_BAG]     = {gText_MenuBag,     {.u8_void = StartMenuBattlePyramidBagCallback}},
     [MENU_ACTION_DEBUG]           = {sText_MenuDebug,   {.u8_void = StartMenuDebugCallback}},
     [MENU_ACTION_DEXNAV]          = {gText_MenuDexNav,  {.u8_void = StartMenuDexNavCallback}},
+    [MENU_ACTION_HEAL]            = {sText_MenuHeal,    {.u8_void = StartMenuHealCallback}},
+    [MENU_ACTION_FLY]             = {sText_MenuFly,     {.u8_void = StartMenuFieldMoveCallback}},
+    [MENU_ACTION_DIG]             = {sText_MenuDig,     {.u8_void = StartMenuFieldMoveCallback}},
+    [MENU_ACTION_FLASH]           = {sText_MenuFlash,   {.u8_void = StartMenuFieldMoveCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -280,9 +302,19 @@ static void RemoveSaveInfoWindow(void);
 static void HideStartMenuWindow(void);
 static void HideStartMenuDebug(void);
 
+static void BuildFieldMovesStartMenu(void)
+{
+    AddStartMenuAction(MENU_ACTION_HEAL);
+    AddStartMenuAction(MENU_ACTION_FLY);
+    AddStartMenuAction(MENU_ACTION_DIG);
+    AddStartMenuAction(MENU_ACTION_FLASH);
+    AddStartMenuAction(MENU_ACTION_EXIT);
+}
+
 static void BuildStartMenuActions(void)
 {
     sNumStartMenuActions = 0;
+    sStartMenuHasPages = FALSE;
 
     if (IsOverworldLinkActive() == TRUE)
     {
@@ -310,7 +342,10 @@ static void BuildStartMenuActions(void)
     }
     else
     {
-        if (DEBUG_OVERWORLD_MENU == TRUE && DEBUG_OVERWORLD_IN_MENU == TRUE)
+        sStartMenuHasPages = TRUE;
+        if (sStartMenuPage == 1)
+            BuildFieldMovesStartMenu();
+        else if (DEBUG_OVERWORLD_MENU == TRUE && DEBUG_OVERWORLD_IN_MENU == TRUE)
             BuildDebugStartMenu();
         else
             BuildNormalStartMenu();
@@ -482,6 +517,12 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
         {
             PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
         }
+        else if (GetStartMenuActionUser(sCurrentStartMenuActions[index]) == PARTY_SIZE)
+        {
+            // Greyed out: no party Pokémon can use it
+            StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
+            AddTextPrinterParameterized3(GetStartMenuWindowId(), FONT_NORMAL, 8, (index << 4) + 9, sStartMenuDisabledColors, TEXT_SKIP_DRAW, gStringVar4);
+        }
         else
         {
             StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
@@ -606,6 +647,7 @@ void Task_ShowStartMenu(u8 taskId)
 
 void ShowStartMenu(void)
 {
+    sStartMenuPage = 0;
     if (!IsOverworldLinkActive())
     {
         FreezeObjectEvents();
@@ -618,6 +660,18 @@ void ShowStartMenu(void)
 
 static bool8 HandleStartMenuInput(void)
 {
+    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && sStartMenuHasPages)
+    {
+        // Swap between the normal menu and the field moves page
+        PlaySE(SE_SELECT);
+        sStartMenuPage ^= 1;
+        sStartMenuCursorPos = 0;
+        ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
+        RemoveStartMenuWindow();
+        InitStartMenu();
+        return FALSE;
+    }
+
     if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);
@@ -632,6 +686,11 @@ static bool8 HandleStartMenuInput(void)
 
     if (JOY_NEW(A_BUTTON))
     {
+        if (GetStartMenuActionUser(sCurrentStartMenuActions[sStartMenuCursorPos]) == PARTY_SIZE)
+        {
+            PlaySE(SE_FAILURE); // greyed out
+            return FALSE;
+        }
         PlaySE(SE_SELECT);
         if (sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void == StartMenuPokedexCallback)
         {
@@ -648,7 +707,9 @@ static bool8 HandleStartMenuInput(void)
             && gMenuCallback != StartMenuExitCallback
             && gMenuCallback != StartMenuDebugCallback
             && gMenuCallback != StartMenuSafariZoneRetireCallback
-            && gMenuCallback != StartMenuBattlePyramidRetireCallback)
+            && gMenuCallback != StartMenuBattlePyramidRetireCallback
+            && gMenuCallback != StartMenuHealCallback
+            && gMenuCallback != StartMenuFieldMoveCallback)
         {
            FadeScreen(FADE_TO_BLACK, 0);
         }
@@ -1493,6 +1554,113 @@ void AppendToList(u8 *list, u8 *pos, u8 newEntry)
 static bool8 StartMenuDexNavCallback(void)
 {
     CreateTask(Task_OpenDexNavFromStartMenu, 0);
+    return TRUE;
+}
+
+// Field moves page. Each needs a party Pokémon that knows the move or has the
+// matching type (Fly: Flying, Dig: Ground, Flash: Electric); no badges.
+// Returns the party slot that would use it, PARTY_SIZE if none (greyed out).
+// Actions that aren't field moves always count as usable.
+static u32 GetStartMenuActionUser(u8 action)
+{
+    switch (action)
+    {
+    case MENU_ACTION_HEAL:
+        return GetStartMenuHealsLeft() > 0 ? 0 : PARTY_SIZE;
+    case MENU_ACTION_FLY:
+        return GetPartyMonForMoveOrType(MOVE_FLY, TYPE_FLYING);
+    case MENU_ACTION_DIG:
+        return GetPartyMonForMoveOrType(MOVE_DIG, TYPE_GROUND);
+    case MENU_ACTION_FLASH:
+        return GetPartyMonForMoveOrType(MOVE_FLASH, TYPE_ELECTRIC);
+    default:
+        return 0;
+    }
+}
+
+// HEAL can be used OW_START_MENU_HEALS times; a POKéMON CENTER refills it
+u32 GetStartMenuHealsLeft(void)
+{
+    if (gSaveBlock3Ptr->startMenuHealsUsed >= OW_START_MENU_HEALS)
+        return 0;
+    return OW_START_MENU_HEALS - gSaveBlock3Ptr->startMenuHealsUsed;
+}
+
+// special: uses one HEAL, returns how many are left
+u16 UseStartMenuHeal(void)
+{
+    if (gSaveBlock3Ptr->startMenuHealsUsed < OW_START_MENU_HEALS)
+        gSaveBlock3Ptr->startMenuHealsUsed++;
+    return GetStartMenuHealsLeft();
+}
+
+// special: called by the POKéMON CENTER nurse
+void ResetStartMenuHeals(void)
+{
+    gSaveBlock3Ptr->startMenuHealsUsed = 0;
+}
+
+// Heals the whole party, anywhere, while uses are left
+static bool8 StartMenuHealCallback(void)
+{
+    RemoveExtraStartMenuWindows();
+    HideStartMenu();
+    ScriptContext_SetupScript(EventScript_StartMenuHeal);
+    return TRUE;
+}
+
+static bool8 StartMenuFieldMoveCallback(void)
+{
+    u8 action = sCurrentStartMenuActions[sStartMenuCursorPos];
+    bool32 canUse;
+
+    // The field move code reads the user from the party menu's selected slot
+    gPartyMenu.slotId = GetStartMenuActionUser(action);
+    switch (action)
+    {
+    case MENU_ACTION_FLY:
+        canUse = SetUpFieldMove_Fly();
+        break;
+    case MENU_ACTION_DIG:
+        canUse = SetUpFieldMove_Dig();
+        break;
+    default:
+        canUse = SetUpFieldMove_Flash();
+        break;
+    }
+
+    if (!canUse)
+    {
+        RemoveExtraStartMenuWindows();
+        HideStartMenu();
+        ScriptContext_SetupScript(EventScript_StartMenuCantUseHere);
+        return TRUE;
+    }
+
+    sStartMenuFieldMoveAction = action;
+    FadeScreen(FADE_TO_BLACK, 0);
+    gMenuCallback = StartMenuFieldMoveFadeCallback;
+    return FALSE;
+}
+
+static bool8 StartMenuFieldMoveFadeCallback(void)
+{
+    if (gPaletteFade.active)
+        return FALSE;
+
+    PlayRainStoppingSoundEffect();
+    RemoveExtraStartMenuWindows();
+    CleanupOverworldWindowsAndTilemaps();
+    if (sStartMenuFieldMoveAction == MENU_ACTION_FLY)
+    {
+        gFlyMapFromStartMenu = TRUE;
+        SetMainCallback2(CB2_OpenFlyMap);
+    }
+    else
+    {
+        // Dig/Flash run their effect once the field fades back in
+        SetMainCallback2(CB2_ReturnToField);
+    }
     return TRUE;
 }
 
