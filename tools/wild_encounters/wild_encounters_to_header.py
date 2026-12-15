@@ -1,6 +1,20 @@
 import json
 import re
 
+
+# Which game an encounter table belongs to, as a preprocessor condition.
+# Labels with FireRed/LeafGreen are for that version only. A label for a
+# new FRLG-only map (e.g. one Porymap made for a *_Frlg map, with no version
+# in its name) is used in both FireRed and LeafGreen. Anything else is Emerald.
+def VersionCondition(shared_label):
+    if "FireRed" in shared_label:
+        return "defined(FIRERED)"
+    if "LeafGreen" in shared_label:
+        return "defined(LEAFGREEN)"
+    if "_Frlg" in shared_label:
+        return "defined(FIRERED) || defined(LEAFGREEN)"
+    return "defined(EMERALD)"
+
 class Config:
     def __init__(self, config_file_name, rtc_constants_file_name, encounters_json_data):
         self.times_of_day = None
@@ -163,13 +177,9 @@ class WildEncounterAssembler:
             encounter_data = map_data
             map_group = map_data["mapGroup"]
             map_num = map_data["mapNum"]
-            version = "EMERALD"
-            if "FireRed" in shared_label:
-                version = "FIRERED"
-            elif "LeafGreen" in shared_label:
-                version = "LEAFGREEN"
+            version = VersionCondition(shared_label)
             
-            self.WriteLine(f"#ifdef {version}")
+            self.WriteLine(f"#if {version}")
 
             self.WriteLine("{", 1)
             self.WriteLine(f".mapGroup = {map_group},", 2)
@@ -236,12 +246,8 @@ class WildEncounterAssembler:
                 headers["data"][shared_label]["mapGroup"] = map_group
                 headers["data"][shared_label]["mapNum"] = map_num
 
-                version = "EMERALD"
-                if "FireRed" in shared_label:
-                    version = "FIRERED"
-                elif "LeafGreen" in shared_label:
-                    version = "LEAFGREEN"
-                self.WriteLine(f"#ifdef {version}")
+                version = VersionCondition(shared_label)
+                self.WriteLine(f"#if {version}")
                 for mon_type in self.config.mon_types:
                     if mon_type not in map_encounters:
                         headers["data"][shared_label][mon_type] = "NULL"
