@@ -252,13 +252,6 @@ VermilionCity_EventScript_PokemonFanClubSign::
 	msgbox VermilionCity_Text_PokemonFanClubSign, MSGBOX_SIGN
 	end
 
-VermilionCity_EventScript_GymSign::
-	lockall
-	famechecker FAMECHECKER_LTSURGE, 0
-	msgbox VermilionCity_Text_GymSign
-	releaseall
-	end
-
 VermilionCity_EventScript_HarborSign::
 	msgbox VermilionCity_Text_VermilionHarbor, MSGBOX_SIGN
 	end
@@ -309,11 +302,6 @@ VermilionCity_Text_SnorlaxBlockingRoute12::
 VermilionCity_Text_PokemonFanClubSign::
 	.string "POKéMON FAN CLUB\n"
 	.string "All POKéMON fans welcome!$"
-
-VermilionCity_Text_GymSign::
-	.string "VERMILION CITY POKéMON GYM\n"
-	.string "LEADER: LT. SURGE\l"
-	.string "The Lightning American!$"
 
 Route13_EventScript_GymSign::
 	lockall
@@ -405,3 +393,11 @@ VermilionCity_Text_Route2AideHasPackageForYou::
 	.string "If you're in the ROUTE 2 area,\n"
 	.string "please look for him.$"
 
+VermilionCity_EventScript_SteelGymSign::
+	msgbox VermilionCity_Text_SteelGymSign, MSGBOX_SIGN
+	end
+
+VermilionCity_Text_SteelGymSign::
+	.string "VERMILION CITY POKéMON GYM\n"
+	.string "LEADER: BRANDT\l"
+	.string "The Unbending STEEL-type Engineer!$"

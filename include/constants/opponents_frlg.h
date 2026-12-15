@@ -677,11 +677,19 @@
 #define TRAINER_SWIMMER_F_LUMI                     663
 #define TRAINER_SWIMMER_F_KAIA                     664
 #define TRAINER_LEADER_FRIEDA                      665
+// Vermilion City Gym (Steel)
+#define TRAINER_ENGINEER_RIVETT                    666
+#define TRAINER_ENGINEER_FORGE                     667
+#define TRAINER_ENGINEER_BOLTON                    668
+#define TRAINER_ENGINEER_GIRDER                    669
+#define TRAINER_ENGINEER_WELDON                    670
+#define TRAINER_ENGINEER_ALLOY                     671
+#define TRAINER_LEADER_BRANDT                      672
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 102 additional trainers (768 - 666) before trainer flag space overflows.
+//       only space for 95 additional trainers (768 - 673) before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      666
+#define TRAINERS_COUNT_FRLG                      673
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

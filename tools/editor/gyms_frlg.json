@@ -186,6 +186,19 @@
         "TRAINER_SWIMMER_F_KAIA",
         "TRAINER_LEADER_FRIEDA"
       ]
+    },
+    {
+      "name": "Vermilion City Gym",
+      "type": "Steel",
+      "trainers": [
+        "TRAINER_ENGINEER_RIVETT",
+        "TRAINER_ENGINEER_FORGE",
+        "TRAINER_ENGINEER_BOLTON",
+        "TRAINER_ENGINEER_GIRDER",
+        "TRAINER_ENGINEER_WELDON",
+        "TRAINER_ENGINEER_ALLOY",
+        "TRAINER_LEADER_BRANDT"
+      ]
     }
   ]
 }

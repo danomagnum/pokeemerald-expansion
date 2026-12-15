@@ -6,7 +6,7 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 |---|---|---|---|---|---|
 | 01 | Rock | Pewter City | Brock | Boulder Badge | `PewterCity_Gym_Frlg` |
 | 02 | Water | Cerulean City | Misty | Cascade Badge | `CeruleanCity_Gym_Frlg` |
-| 03 | Electric | Vermilion City | Lt. Surge | Thunder Badge | `VermilionCity_Gym_Frlg` |
+| 03 | Electric | Route 10 (moved from Vermilion City) | Lt. Surge | Thunder Badge | `VermilionCity_Gym_Frlg` |
 | 04 | Grass | Celadon City | Erika | Rainbow Badge | `CeladonCity_Gym_Frlg` |
 | 05 | Poison | Fuchsia City | Koga | Soul Badge | `FuchsiaCity_Gym_Frlg` |
 | 06 | Psychic | Saffron City | Sabrina | Marsh Badge | `SaffronCity_Gym_Frlg` |
@@ -17,7 +17,7 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 | 11 | Fighting | Saffron City (Fighting Dojo) | Koichi (Karate Master) | Fist Badge | `SaffronCity_Dojo_Frlg` |
 | 12 | Bug | Viridian Forest | Silas | Husk Badge | `ViridianForest_Gym_Frlg` |
 | 13 | Ghost | Lavender Town | Selene | Shade Badge | `LavenderTown_Gym_Frlg` |
-| 14 | Steel | Not implemented | Not implemented | | |
+| 14 | Steel | Vermilion City (Surge's old gym door) | Brandt | Anvil Badge | `VermilionCity_SteelGym_Frlg` |
 | 15 | Ice | Route 20 | Frieda | Frost Badge | `Route20_Gym_Frlg` |
 | 16 | Dragon | Safari Zone (West area) | Astrid | Scale Badge | `SafariZone_Gym_Frlg` |
 | 17 | Dark | Not implemented | Not implemented | | |
@@ -27,9 +27,10 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 
 - **Badge flags:** badges 01–08 are the original `FLAG_BADGE01_GET`–`FLAG_BADGE08_GET`. Badges 09–18 are `FLAG_BADGE09_GET`–`FLAG_BADGE18_GET` (system flags `0x8D0`–`0x8D9`) in `include/constants/flags_frlg.h`. `GetBadgeCount()` (also a script special) counts all 18.
 - **Trainer card:** it still shows only the original 8 badge icons.
-- **Rewards:** Skye gives TM40 (Aerial Ace). Silas gives a SilverPowder. Koichi still lets you pick Hitmonlee or Hitmonchan. Selene gives TM30 (Shadow Ball). Duncan gives TM42 (Facade). Astrid gives TM02 (Dragon Claw). Frieda gives TM13 (Ice Beam).
+- **Rewards:** Skye gives TM40 (Aerial Ace). Silas gives a SilverPowder. Koichi still lets you pick Hitmonlee or Hitmonchan. Selene gives TM30 (Shadow Ball). Duncan gives TM42 (Facade). Astrid gives TM02 (Dragon Claw). Frieda gives TM13 (Ice Beam). Brandt gives TM23 (Iron Tail).
 - **Fighting Dojo:** the existing Saffron dojo became the Fighting gym. It kept its four Black Belts, and Koichi became the leader with a bigger team.
 - **New gyms:** Route 13, Viridian Forest, Lavender Town, the Celadon Normal gym, the Safari Zone and Route 20 each have their own copy of the Fuchsia Gym layout. You reach each one through a warp on its outside map, which also has a gym sign. To add another, run `tools/editor/make_gym.py` with a spec file.
+- **Lt. Surge's gym moved:** its map is unchanged (it keeps the name `VermilionCity_Gym_Frlg`). Its door now warps to and from a warp on Route 10, and its sign moved to Route 10 (`Route10_EventScript_ElectricGymSign`). Vermilion's old gym door and sign now belong to the Steel gym.
 - **Safari Zone gym:** your Safari steps are paused inside the gym (`SafariZoneTakeStep` in `src/safari_zone.c`) and start again when you leave.
 - **Editor:** gym trainers are grouped by gym in `tools/editor/gyms_frlg.json`.
 - **Badge requirements removed:** the Viridian Gym is open from the start, and every Pokémon obeys regardless of badges.

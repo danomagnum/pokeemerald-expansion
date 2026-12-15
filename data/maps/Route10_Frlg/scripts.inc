@@ -102,3 +102,15 @@ Route10_Text_RockTunnel::
 Route10_Text_PowerPlant::
 	.string "POWER PLANT$"
 
+@ LT. SURGE's gym moved here from VERMILION CITY
+Route10_EventScript_ElectricGymSign::
+	lockall
+	famechecker FAMECHECKER_LTSURGE, 0
+	msgbox Route10_Text_ElectricGymSign
+	releaseall
+	end
+
+Route10_Text_ElectricGymSign::
+	.string "ROUTE 10 POKéMON GYM\n"
+	.string "LEADER: LT. SURGE\l"
+	.string "The Lightning American!$"
