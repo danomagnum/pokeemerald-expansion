@@ -1630,7 +1630,7 @@ u32 GetPartyMonForMoveOrType(enum Move move, enum Type type)
             break;
         if (GetMonData(mon, MON_DATA_IS_EGG))
             continue;
-        if (MonKnowsMove(mon, move))
+        if (move != MOVE_NONE && MonKnowsMove(mon, move)) // MOVE_NONE: type only
             return i;
         if (typeSlot == PARTY_SIZE && (GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type))
             typeSlot = i;

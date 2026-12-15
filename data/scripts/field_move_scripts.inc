@@ -537,3 +537,23 @@ Text_StartMenuHealedNoneLeft:
 	.string "Your POKéMON were fully healed.\p"
 	.string "That was your last HEAL. Visit a\n"
 	.string "POKéMON CENTER to recharge it.$"
+
+EventScript_StartMenuRepel::
+	lockall
+	specialvar VAR_RESULT, TogglePermaRepel
+	goto_if_eq VAR_RESULT, FALSE, EventScript_StartMenuRepelOff
+	msgbox Text_StartMenuRepelOn, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EventScript_StartMenuRepelOff:
+	msgbox Text_StartMenuRepelOff, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_StartMenuRepelOn:
+	.string "REPEL is on. Weak wild POKéMON will\n"
+	.string "stay away until you use a PC.$"
+
+Text_StartMenuRepelOff:
+	.string "REPEL is off.$"

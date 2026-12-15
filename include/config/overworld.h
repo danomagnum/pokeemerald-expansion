@@ -155,6 +155,13 @@
 // Trainer Rematches
 #define OW_REMATCH_BADGE_COUNT      5 // Number of badges necessary before the match call or vs seeker features allow rematches
 
+// Permanent repel (start menu page 2: REPEL, needs a Poison-type Pokémon; any PC turns it off)
+#if defined(FIRERED) || defined(LEAFGREEN)
+#define OW_FLAG_PERMA_REPEL         FLAG_PERMA_REPEL
+#else
+#define OW_FLAG_PERMA_REPEL         0
+#endif
+
 // Fly
 #define OW_FLY_ALL_LOCATIONS        TRUE  // If TRUE, every town on the Fly map can be flown to without visiting it first.
 

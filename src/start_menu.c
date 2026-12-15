@@ -75,6 +75,7 @@ enum
     MENU_ACTION_FLY,
     MENU_ACTION_DIG,
     MENU_ACTION_FLASH,
+    MENU_ACTION_REPEL,
 };
 
 // Save status
@@ -121,6 +122,7 @@ static bool8 StartMenuBattlePyramidBagCallback(void);
 static bool8 StartMenuDebugCallback(void);
 static bool8 StartMenuDexNavCallback(void);
 static bool8 StartMenuHealCallback(void);
+static bool8 StartMenuRepelCallback(void);
 static bool8 StartMenuFieldMoveCallback(void);
 static bool8 StartMenuFieldMoveFadeCallback(void);
 static u32 GetStartMenuActionUser(u8 action);
@@ -205,6 +207,7 @@ static const u8 sText_MenuHeal[] = _("HEAL");
 static const u8 sText_MenuFly[] = _("FLY");
 static const u8 sText_MenuDig[] = _("DIG");
 static const u8 sText_MenuFlash[] = _("FLASH");
+static const u8 sText_MenuRepel[] = _("REPEL");
 static const u8 sStartMenuDisabledColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
 
 static const struct MenuAction sStartMenuItems[] =
@@ -228,6 +231,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_FLY]             = {sText_MenuFly,     {.u8_void = StartMenuFieldMoveCallback}},
     [MENU_ACTION_DIG]             = {sText_MenuDig,     {.u8_void = StartMenuFieldMoveCallback}},
     [MENU_ACTION_FLASH]           = {sText_MenuFlash,   {.u8_void = StartMenuFieldMoveCallback}},
+    [MENU_ACTION_REPEL]           = {sText_MenuRepel,   {.u8_void = StartMenuRepelCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -308,6 +312,8 @@ static void BuildFieldMovesStartMenu(void)
     AddStartMenuAction(MENU_ACTION_FLY);
     AddStartMenuAction(MENU_ACTION_DIG);
     AddStartMenuAction(MENU_ACTION_FLASH);
+    if (OW_FLAG_PERMA_REPEL != 0)
+        AddStartMenuAction(MENU_ACTION_REPEL);
     AddStartMenuAction(MENU_ACTION_EXIT);
 }
 
@@ -1573,6 +1579,8 @@ static u32 GetStartMenuActionUser(u8 action)
         return GetPartyMonForMoveOrType(MOVE_DIG, TYPE_GROUND);
     case MENU_ACTION_FLASH:
         return GetPartyMonForMoveOrType(MOVE_FLASH, TYPE_ELECTRIC);
+    case MENU_ACTION_REPEL: // needs a Poison type (no move counts)
+        return GetPartyMonForMoveOrType(MOVE_NONE, TYPE_POISON);
     default:
         return 0;
     }
@@ -1598,6 +1606,25 @@ u16 UseStartMenuHeal(void)
 void ResetStartMenuHeals(void)
 {
     gSaveBlock3Ptr->startMenuHealsUsed = 0;
+}
+
+// special: toggles the permanent REPEL, returns TRUE if it's now on
+u16 TogglePermaRepel(void)
+{
+#if OW_FLAG_PERMA_REPEL != 0
+    FlagToggle(OW_FLAG_PERMA_REPEL);
+    return FlagGet(OW_FLAG_PERMA_REPEL);
+#else
+    return FALSE;
+#endif
+}
+
+static bool8 StartMenuRepelCallback(void)
+{
+    RemoveExtraStartMenuWindows();
+    HideStartMenu();
+    ScriptContext_SetupScript(EventScript_StartMenuRepel);
+    return TRUE;
 }
 
 // Heals the whole party, anywhere, while uses are left

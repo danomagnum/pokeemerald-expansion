@@ -1193,7 +1193,7 @@
 #define FLAG_DEXNAV_DETECTOR_MODE       0x4A9 // DexNav: can find hidden Pokémon (was unused)
 #define FLAG_EXP_SHARE                  0x4AA // I_EXP_SHARE_FLAG: whole party gains Exp. when set (was unused)
 #define FLAG_INSTANT_TEXT               0x4AB // FLAG_TEXT_SPEED_INSTANT: instant text when set (was unused)
-#define FLAG_UNUSED_0x4AC               0x4AC // Unused Flag
+#define FLAG_PERMA_REPEL                0x4AC // OW_FLAG_PERMA_REPEL: start menu REPEL is on (was unused)
 #define FLAG_UNUSED_0x4AD               0x4AD // Unused Flag
 #define FLAG_UNUSED_0x4AE               0x4AE // Unused Flag
 #define FLAG_UNUSED_0x4AF               0x4AF // Unused Flag

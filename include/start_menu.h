@@ -16,5 +16,6 @@ void AppendToList(u8 *list, u8 *pos, u8 newEntry);
 u32 GetStartMenuHealsLeft(void);
 u16 UseStartMenuHeal(void);
 void ResetStartMenuHeals(void);
+u16 TogglePermaRepel(void);
 
 #endif // GUARD_START_MENU_H

@@ -1077,6 +1077,9 @@ static bool8 IsPlayerInFrontOfPC(void)
 // For this special, gSpecialVar_0x8004 is expected to be some PC_LOCATION_* value.
 void DoPCTurnOnEffect(void)
 {
+#if OW_FLAG_PERMA_REPEL != 0
+    FlagClear(OW_FLAG_PERMA_REPEL); // using any PC turns the start menu's permanent REPEL off
+#endif
     if (FuncIsActiveTask(Task_PCTurnOnEffect) != TRUE && IsPlayerInFrontOfPC() == TRUE)
     {
         u8 taskId = CreateTask(Task_PCTurnOnEffect, 8);
