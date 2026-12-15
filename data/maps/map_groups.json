@@ -793,7 +793,9 @@
     "SixIsland_DottedHole_SapphireRoom_Frlg",
     "SixIsland_PatternBush_Frlg",
     "SixIsland_AlteringCave_Frlg",
-    "SafariZone_Gym_Frlg"
+    "SafariZone_Gym_Frlg",
+    "MtMoon_Summit_Frlg",
+    "MtMoon_Gym_Frlg"
   ],
   "gMapGroup_SpecialArea_Frlg": [
     "NavelRock_Exterior_Frlg",

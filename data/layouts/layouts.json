@@ -5943,6 +5943,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_MT_MOON_GYM",
+      "name": "MtMoon_Gym_Layout",
+      "width": 15,
+      "height": 23,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_FuchsiaGym",
+      "border_filepath": "data/layouts/MtMoon_Gym_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/MtMoon_Gym_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
       "id": "LAYOUT_ROUTE25_GYM",
       "name": "Route25_Gym_Layout",
       "width": 15,
@@ -10309,6 +10322,18 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_MT_MOON_SUMMIT_FRLG",
+      "name": "MtMoon_Summit_Frlg_Layout",
+      "width": 32,
+      "height": 32,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_FuchsiaCity",
+      "border_filepath": "data/layouts/MtMoon_Summit_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/MtMoon_Summit_Frlg/map.bin"
     }
   ]
 }

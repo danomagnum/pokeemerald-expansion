@@ -1,0 +1,46 @@
+{
+  "id": "MAP_MT_MOON_SUMMIT_FRLG",
+  "name": "MtMoon_Summit_Frlg",
+  "layout": "LAYOUT_MT_MOON_SUMMIT_FRLG",
+  "music": "MUS_RG_MT_MOON",
+  "region_map_section": "MAPSEC_MT_MOON",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 25,
+      "elevation": 3,
+      "dest_map": "MAP_MT_MOON_1F",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 11,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_MT_MOON_GYM",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MtMoon_Summit_EventScript_GymSign"
+    }
+  ],
+  "region": "REGION_KANTO"
+}

@@ -3,7 +3,6 @@
   "name": "MtMoon_B2F_Frlg",
   "layout": "LAYOUT_MT_MOON_B2F",
   "music": "MUS_RG_MT_MOON",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_MT_MOON",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -202,6 +201,13 @@
       "elevation": 3,
       "dest_map": "MAP_MT_MOON_B1F",
       "dest_warp_id": "6"
+    },
+    {
+      "x": 20,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_MT_MOON_B1F",
+      "dest_warp_id": "9"
     }
   ],
   "coord_events": [
@@ -236,5 +242,6 @@
       "quantity": 1,
       "underfoot": false
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

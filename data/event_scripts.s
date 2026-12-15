@@ -921,6 +921,7 @@ gStdScripts_End::
 	.include "data/maps/FuchsiaCity_Mart_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_SafariZone_Office_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_Gym_Frlg/scripts.inc"
+	.include "data/maps/MtMoon_Gym_Frlg/scripts.inc"
 	.include "data/maps/Route25_Gym_Frlg/scripts.inc"
 	.include "data/maps/VermilionCity_SteelGym_Frlg/scripts.inc"
 	.include "data/maps/Route20_Gym_Frlg/scripts.inc"
@@ -1750,3 +1751,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/bxpy.inc" 
+
+	.include "data/maps/MtMoon_Summit_Frlg/scripts.inc"
+	.include "data/maps/MtMoon_Summit_Frlg/text.inc"

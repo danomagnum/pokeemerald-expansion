@@ -15024,3 +15024,155 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Slide
 - Earthquake
 - Scary Face
+
+=== TRAINER_LASS_PIXIE ===
+Name: PIXIE
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Cleffa
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Clefairy
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_LASS_STELLA ===
+Name: STELLA
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Igglybuff
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Wigglytuff
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_LASS_MARIGOLD ===
+Name: MARIGOLD
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Azurill
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Azumarill
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_LASS_POSY ===
+Name: POSY
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Snubbull
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Granbull
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_LASS_DAISY ===
+Name: DAISY
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Togepi
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Togetic
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_LASS_LUMINA ===
+Name: LUMINA
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Kirlia
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Mr. Mime
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_LEADER_CELESTE ===
+Name: CELESTE
+Class: Leader Frlg
+Pic: Lady
+Gender: Female
+Music: Serious
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Mawile
+Level: 37
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Iron Defense
+- Crunch
+- Fake Tears
+- Baton Pass
+
+Wigglytuff
+Level: 38
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Sing
+- Body Slam
+- Defense Curl
+- Rollout
+
+Azumarill
+Level: 38
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Surf
+- Rollout
+- Rain Dance
+- Double-Edge
+
+Gardevoir
+Level: 39
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psychic
+- Calm Mind
+- Hypnosis
+- Dream Eater
+
+Clefable @ Sitrus Berry
+Level: 41
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Moonlight
+- Metronome
+- Body Slam
+- Cosmic Power

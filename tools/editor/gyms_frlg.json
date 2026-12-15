@@ -212,6 +212,19 @@
         "TRAINER_BIKER_KNOX",
         "TRAINER_LEADER_VANCE"
       ]
+    },
+    {
+      "name": "Mt. Moon Gym",
+      "type": "Fairy",
+      "trainers": [
+        "TRAINER_LASS_PIXIE",
+        "TRAINER_LASS_STELLA",
+        "TRAINER_LASS_MARIGOLD",
+        "TRAINER_LASS_POSY",
+        "TRAINER_LASS_DAISY",
+        "TRAINER_LASS_LUMINA",
+        "TRAINER_LEADER_CELESTE"
+      ]
     }
   ]
 }

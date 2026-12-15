@@ -693,11 +693,19 @@
 #define TRAINER_BIKER_HOLT                         677
 #define TRAINER_BIKER_KNOX                        678
 #define TRAINER_LEADER_VANCE                       679
+// Mt. Moon Gym (Fairy)
+#define TRAINER_LASS_PIXIE                         680
+#define TRAINER_LASS_STELLA                        681
+#define TRAINER_LASS_MARIGOLD                      682
+#define TRAINER_LASS_POSY                          683
+#define TRAINER_LASS_DAISY                         684
+#define TRAINER_LASS_LUMINA                        685
+#define TRAINER_LEADER_CELESTE                     686
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 88 additional trainers (768 - 680) before trainer flag space overflows.
+//       only space for 81 additional trainers (768 - 687) before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      680
+#define TRAINERS_COUNT_FRLG                      687
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H
