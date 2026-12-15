@@ -84,6 +84,7 @@ gSpecials::
 	def_special ResetStartMenuHeals
 	def_special TogglePermaRepel
 	def_special GetBadgeCount
+	def_special SetFakeRtcHour
 	def_special WarpOutOfGym
 	def_special DoTrainerApproach, waitstate=1
 	def_special PlayTrainerEncounterMusic

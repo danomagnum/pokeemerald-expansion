@@ -76,6 +76,7 @@ enum
     MENU_ACTION_DIG,
     MENU_ACTION_FLASH,
     MENU_ACTION_REPEL,
+    MENU_ACTION_WAIT,
 };
 
 // Save status
@@ -123,6 +124,7 @@ static bool8 StartMenuDebugCallback(void);
 static bool8 StartMenuDexNavCallback(void);
 static bool8 StartMenuHealCallback(void);
 static bool8 StartMenuRepelCallback(void);
+static bool8 StartMenuWaitCallback(void);
 static bool8 StartMenuFieldMoveCallback(void);
 static bool8 StartMenuFieldMoveFadeCallback(void);
 static u32 GetStartMenuActionUser(u8 action);
@@ -208,6 +210,7 @@ static const u8 sText_MenuFly[] = _("FLY");
 static const u8 sText_MenuDig[] = _("DIG");
 static const u8 sText_MenuFlash[] = _("FLASH");
 static const u8 sText_MenuRepel[] = _("REPEL");
+static const u8 sText_MenuWait[] = _("WAIT");
 static const u8 sStartMenuDisabledColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
 
 static const struct MenuAction sStartMenuItems[] =
@@ -232,6 +235,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_DIG]             = {sText_MenuDig,     {.u8_void = StartMenuFieldMoveCallback}},
     [MENU_ACTION_FLASH]           = {sText_MenuFlash,   {.u8_void = StartMenuFieldMoveCallback}},
     [MENU_ACTION_REPEL]           = {sText_MenuRepel,   {.u8_void = StartMenuRepelCallback}},
+    [MENU_ACTION_WAIT]            = {sText_MenuWait,    {.u8_void = StartMenuWaitCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -314,6 +318,8 @@ static void BuildFieldMovesStartMenu(void)
     AddStartMenuAction(MENU_ACTION_FLASH);
     if (OW_FLAG_PERMA_REPEL != 0)
         AddStartMenuAction(MENU_ACTION_REPEL);
+    if (OW_USE_FAKE_RTC)
+        AddStartMenuAction(MENU_ACTION_WAIT);
     AddStartMenuAction(MENU_ACTION_EXIT);
 }
 
@@ -716,6 +722,7 @@ static bool8 HandleStartMenuInput(void)
             && gMenuCallback != StartMenuBattlePyramidRetireCallback
             && gMenuCallback != StartMenuHealCallback
             && gMenuCallback != StartMenuRepelCallback
+            && gMenuCallback != StartMenuWaitCallback
             && gMenuCallback != StartMenuFieldMoveCallback)
         {
            FadeScreen(FADE_TO_BLACK, 0);
@@ -1625,6 +1632,15 @@ static bool8 StartMenuRepelCallback(void)
     RemoveExtraStartMenuWindows();
     HideStartMenu();
     ScriptContext_SetupScript(EventScript_StartMenuRepel);
+    return TRUE;
+}
+
+// Pass time: jump the play-time clock (OW_USE_FAKE_RTC) to a chosen time of day
+static bool8 StartMenuWaitCallback(void)
+{
+    RemoveExtraStartMenuWindows();
+    HideStartMenu();
+    ScriptContext_SetupScript(EventScript_StartMenuWait);
     return TRUE;
 }
 

@@ -7,6 +7,8 @@
 #include "fake_rtc.h"
 #include "event_data.h"
 #include "script.h"
+#include "overworld.h"
+#include "field_weather.h"
 
 static void FakeRtc_CalcTimeDifference(struct Time *result, struct SiiRtcInfo *t1, struct Time *t2);
 
@@ -123,6 +125,18 @@ u32 FakeRtc_GetSecondsRatio(void)
 }
 
 STATIC_ASSERT((OW_FLAG_PAUSE_TIME == 0 || OW_USE_FAKE_RTC == TRUE), FakeRtcMustBeTrueToPauseTime);
+
+// special SetFakeRtcHour: jumps the play-time clock forward to gSpecialVar_0x8004:00
+void SetFakeRtcHour(void)
+{
+    FakeRtc_ForwardTimeTo(gSpecialVar_0x8004 % HOURS_PER_DAY, 0, 0);
+    // Re-tint the overworld for the new time now, like OverworldBasic does
+    // once a minute (the script fades with fadescreenswapbuffers, which
+    // leaves the palette buffers alone)
+    UpdateTimeOfDay(TRUE);
+    if (MapHasNaturalLight(gMapHeader.mapType))
+        ApplyWeatherColorMapIfIdle(gWeatherPtr->colorMapIndex);
+}
 
 void Script_PauseFakeRtc(void)
 {

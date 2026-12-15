@@ -546,6 +546,78 @@ EventScript_StartMenuRepel::
 	releaseall
 	end
 
+@ Start menu WAIT: pass time until a chosen time of day (play-time clock)
+EventScript_StartMenuWait::
+	lockall
+	message Text_StartMenuWaitUntil
+	waitmessage
+	dynmultipush Text_StartMenuWaitMidnight, 0
+	dynmultipush Text_StartMenuWaitMorning, 1
+	dynmultipush Text_StartMenuWaitNoon, 2
+	dynmultipush Text_StartMenuWaitEvening, 3
+	dynmultipush Text_StartMenuWaitCancel, 4
+	dynmultistack 0, 0, FALSE, 5, 0, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	switch VAR_RESULT
+	case 0, EventScript_StartMenuWaitMidnight
+	case 1, EventScript_StartMenuWaitMorning
+	case 2, EventScript_StartMenuWaitNoon
+	case 3, EventScript_StartMenuWaitEvening
+	releaseall
+	end
+
+EventScript_StartMenuWaitMidnight:
+	setvar VAR_0x8004, 0
+	goto EventScript_StartMenuWaitPass
+	end
+
+EventScript_StartMenuWaitMorning:
+	setvar VAR_0x8004, MORNING_HOUR_BEGIN
+	goto EventScript_StartMenuWaitPass
+	end
+
+EventScript_StartMenuWaitNoon:
+	setvar VAR_0x8004, 12
+	goto EventScript_StartMenuWaitPass
+	end
+
+EventScript_StartMenuWaitEvening:
+	setvar VAR_0x8004, EVENING_HOUR_BEGIN
+	goto EventScript_StartMenuWaitPass
+	end
+
+EventScript_StartMenuWaitPass:
+	@ swapbuffers: plain fadescreen copies the time-tinted palettes over the
+	@ originals on fade-out, so each WAIT would darken the screen further
+	fadescreenswapbuffers FADE_TO_BLACK
+	special SetFakeRtcHour
+	delay 30
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox Text_StartMenuWaitDone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_StartMenuWaitUntil:
+	.string "Wait until when?$"
+
+Text_StartMenuWaitMidnight:
+	.string "MIDNIGHT$"
+
+Text_StartMenuWaitMorning:
+	.string "MORNING$"
+
+Text_StartMenuWaitNoon:
+	.string "NOON$"
+
+Text_StartMenuWaitEvening:
+	.string "EVENING$"
+
+Text_StartMenuWaitCancel:
+	.string "CANCEL$"
+
+Text_StartMenuWaitDone:
+	.string "Time passed…$"
+
 EventScript_StartMenuRepelOff:
 	msgbox Text_StartMenuRepelOff, MSGBOX_DEFAULT
 	releaseall

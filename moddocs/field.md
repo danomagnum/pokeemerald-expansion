@@ -11,6 +11,7 @@ The second page has these entries:
 | DIG | A party Pokémon that knows Dig **or** is Ground type | Escapes from a cave or dungeon, like the Dig field move. |
 | FLASH | A party Pokémon that knows Flash **or** is Electric type | Lights up a dark cave. |
 | REPEL | A party Pokémon that is Poison type | Turns the permanent repel on or off. |
+| WAIT | Anyone | Passes time until Midnight (0:00), Morning (6:00), Noon (12:00) or Evening (19:00). |
 | EXIT | Anyone | Closes the menu. |
 
 No badges are needed for any of them.
@@ -39,6 +40,12 @@ FLY uses the normal Fly map. Because `OW_FLY_ALL_LOCATIONS` is TRUE, every town 
 - Using **any PC** (Pokémon Center PCs or the bedroom PC) turns it off without a message.
 - It's stored in `FLAG_PERMA_REPEL`, which `OW_FLAG_PERMA_REPEL` points to.
 - Swapping your only Poison type out of the party leaves the repel on until a PC turns it off.
+
+## WAIT
+
+- Only shown when `OW_USE_FAKE_RTC` is TRUE. The game clock runs from play time: each second of play is 20 in-game seconds (`OW_ALTERED_TIME_RATIO`), so a day takes 72 minutes.
+- It always moves the clock forward to the next time you pick. Morning and Evening use `MORNING_HOUR_BEGIN` and `EVENING_HOUR_BEGIN` from `include/constants/rtc.h`.
+- The script is `EventScript_StartMenuWait` in `data/scripts/field_move_scripts.inc`, and it calls the `SetFakeRtcHour` special (`src/fake_rtc.c`).
 
 ## Code
 
