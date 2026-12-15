@@ -1460,11 +1460,12 @@ u32 GetTrainerBattleCount(u16 trainerId)
     return HasTrainerBeenFought(trainerId) ? 1 : 0;
 }
 
-// Levels added to this trainer's Pokémon for the player's past wins over them
+// Levels added to this trainer's Pokémon for the player's past wins over them:
+// 1 level per OW_TRAINER_WINS_PER_LEVEL wins
 u32 GetTrainerLevelBonus(u16 trainerId)
 {
-#if OW_TRAINER_BATTLE_COUNT && OW_TRAINER_LEVELS_PER_WIN > 0
-    return min(GetTrainerBattleCount(trainerId) * OW_TRAINER_LEVELS_PER_WIN, MAX_LEVEL);
+#if OW_TRAINER_BATTLE_COUNT && OW_TRAINER_WINS_PER_LEVEL > 0
+    return min(GetTrainerBattleCount(trainerId) / OW_TRAINER_WINS_PER_LEVEL, MAX_LEVEL);
 #else
     return 0;
 #endif

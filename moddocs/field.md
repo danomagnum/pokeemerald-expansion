@@ -68,4 +68,5 @@ The party checks are `GetPartyCutterSlot`, `GetPartySurferSlot` and `GetPartyStr
 - **Running shoes:** you have them from the start of a new game.
 - **DexNav:** it's in the normal start menu from the start (`FLAG_DEXNAV_GET`).
 - **Instant text:** Options → Text Speed has an INSTANT setting. Setting `FLAG_INSTANT_TEXT` forces instant text regardless of the menu.
+- **Trainers only battle when talked to:** while `FLAG_NO_TRAINER_SEE` is set (`OW_FLAG_NO_TRAINER_SEE`), trainers don't spot you. It's off by default. Toggle it from the debug menu (Flags → Toggle Trainer See OFF) or with `setflag`/`clearflag`.
 - **No collision:** while `FLAG_NO_COLLISION` is set (or toggled from the debug menu), you can walk through walls.

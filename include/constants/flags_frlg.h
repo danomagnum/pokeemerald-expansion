@@ -1456,7 +1456,7 @@
 #define FLAG_GOT_TM46_FROM_VANCE                                    (SYS_FLAGS + 0xDA) // Route 25 Gym (was FLAG_0x8DA)
 #define FLAG_DEFEATED_CELESTE                                       (SYS_FLAGS + 0xDB) // Mt. Moon Gym (was FLAG_0x8DB)
 #define FLAG_GOT_MOON_STONE_FROM_CELESTE                            (SYS_FLAGS + 0xDC) // Mt. Moon Gym (was FLAG_0x8DC)
-#define FLAG_0x8DD                                                  (SYS_FLAGS + 0xDD)
+#define FLAG_NO_TRAINER_SEE                                         (SYS_FLAGS + 0xDD) // OW_FLAG_NO_TRAINER_SEE: trainers only battle when talked to (was FLAG_0x8DD)
 #define FLAG_0x8DE                                                  (SYS_FLAGS + 0xDE)
 #define FLAG_0x8DF                                                  (SYS_FLAGS + 0xDF)
 #define FLAG_0x8E0                                                  (SYS_FLAGS + 0xE0)

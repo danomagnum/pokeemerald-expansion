@@ -116,7 +116,11 @@
 // To use the following features in scripting, replace the 0s with the flag ID you're assigning it to.
 // Eg: Replace with FLAG_UNUSED_0x264 so you can use that flag to toggle the feature.
 #define OW_FLAG_PAUSE_TIME          0  // If this flag is set and OW_USE_FAKE_RTC is enabled, seconds on the in-game clock will not advance.
+#if defined(FIRERED) || defined(LEAFGREEN)
+#define OW_FLAG_NO_TRAINER_SEE      FLAG_NO_TRAINER_SEE  // If this flag is set, trainers will not battle the player unless they're talked to (debug menu toggles it).
+#else
 #define OW_FLAG_NO_TRAINER_SEE      0  // If this flag is set, trainers will not battle the player unless they're talked to.
+#endif
 #if defined(FIRERED) || defined(LEAFGREEN)
 #define OW_FLAG_NO_COLLISION        FLAG_NO_COLLISION  // If this flag is set, the player can walk over tiles with collision (debug menu toggles it).
 #else
@@ -179,7 +183,7 @@
 
 // Trainer battle count and repeat battles
 #define OW_TRAINER_BATTLE_COUNT     TRUE // Saves how many times the player has beaten each trainer (1 byte per trainer in SaveBlock3, capped at 255). Read it in scripts with gettrainerbattlecount.
-#define OW_TRAINER_LEVELS_PER_WIN   1    // Each win over a trainer raises their Pokémon this many levels in later battles (max level 100). Prize money follows the raised level. 0 turns it off. Needs OW_TRAINER_BATTLE_COUNT.
+#define OW_TRAINER_WINS_PER_LEVEL   4    // Every this many wins over a trainer raises their Pokémon 1 level in later battles (max level 100). Prize money follows the raised level. 0 turns it off. Needs OW_TRAINER_BATTLE_COUNT.
 #define OW_REPEAT_TRAINER_BATTLES   TRUE // Talking to a trainer you already beat starts another battle with them. Their first-win script (badges, rewards) does not run again; the script continues after the trainerbattle line instead.
 
 // Ambient Cries
