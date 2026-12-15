@@ -276,6 +276,9 @@ EventScript_ResetAllMapFlags::
 	end
 
 EventScript_ResetAllMapFlagsFrlg::
+	setvar VAR_NO_BAG_USE, NO_BAG_AGAINST_TRAINER @ no items in trainer battles
+	setflag FLAG_DEXNAV_GET @ DexNav in the start menu from the start
+	setflag FLAG_EXP_SHARE @ whole party gains Exp. from the start
 	setflag FLAG_HIDE_OAK_IN_HIS_LAB
 	setflag FLAG_HIDE_OAK_IN_PALLET_TOWN
 	setflag FLAG_HIDE_BILL_HUMAN_SEA_COTTAGE

@@ -449,9 +449,7 @@ void Overworld_ResetBattleFlagsAndVars(void)
         VarSet(B_VAR_WILD_AI_FLAGS,0);
     #endif
 
-    #if B_VAR_NO_BAG_USE != 0
-        VarSet(B_VAR_NO_BAG_USE, 0);
-    #endif
+    // B_VAR_NO_BAG_USE is not reset here: it's a permanent rule set at new game
 
     FlagClear(B_FLAG_INVERSE_BATTLE);
     FlagClear(WE_FLAG_FORCE_DOUBLE_WILD);
