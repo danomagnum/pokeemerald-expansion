@@ -168,3 +168,11 @@ ViridianForest_Text_LeavingViridianForest::
 	.string "LEAVING VIRIDIAN FOREST\n"
 	.string "PEWTER CITY AHEAD$"
 
+ViridianForest_EventScript_GymSign::
+	msgbox ViridianForest_Text_GymSign, MSGBOX_SIGN
+	end
+
+ViridianForest_Text_GymSign::
+	.string "VIRIDIAN FOREST POKéMON GYM\n"
+	.string "LEADER: SILAS\l"
+	.string "The Swarming BUG-type Master!$"

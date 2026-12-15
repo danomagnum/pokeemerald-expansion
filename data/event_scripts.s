@@ -922,6 +922,7 @@ gStdScripts_End::
 	.include "data/maps/FuchsiaCity_SafariZone_Office_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_Gym_Frlg/scripts.inc"
 	.include "data/maps/Route13_Gym_Frlg/scripts.inc"
+	.include "data/maps/ViridianForest_Gym_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_House1_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_PokemonCenter_1F_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_PokemonCenter_2F_Frlg/scripts.inc"

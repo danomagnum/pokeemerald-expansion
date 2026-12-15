@@ -635,12 +635,20 @@
 #define TRAINER_BIRD_KEEPER_GALE                   628
 #define TRAINER_BIRD_KEEPER_HAWKINS                629
 #define TRAINER_LEADER_SKYE                        630
+// Viridian Forest Gym (Bug)
+#define TRAINER_BUG_CATCHER_CASEY                  631
+#define TRAINER_BUG_CATCHER_MILO                   632
+#define TRAINER_BUG_CATCHER_REED                   633
+#define TRAINER_BUG_CATCHER_TUCK                   634
+#define TRAINER_BUG_CATCHER_OLIN                   635
+#define TRAINER_BUG_CATCHER_BRODY                  636
+#define TRAINER_LEADER_SILAS                       637
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 18 additional trainers before trainer flag space overflows.
+//       only space for 11 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      631
+#define TRAINERS_COUNT_FRLG                      638
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

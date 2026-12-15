@@ -110,6 +110,19 @@
         "TRAINER_BIRD_KEEPER_HAWKINS",
         "TRAINER_LEADER_SKYE"
       ]
+    },
+    {
+      "name": "Viridian Forest Gym",
+      "type": "Bug",
+      "trainers": [
+        "TRAINER_BUG_CATCHER_CASEY",
+        "TRAINER_BUG_CATCHER_MILO",
+        "TRAINER_BUG_CATCHER_REED",
+        "TRAINER_BUG_CATCHER_TUCK",
+        "TRAINER_BUG_CATCHER_OLIN",
+        "TRAINER_BUG_CATCHER_BRODY",
+        "TRAINER_LEADER_SILAS"
+      ]
     }
   ]
 }

@@ -5956,6 +5956,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_VIRIDIAN_FOREST_GYM",
+      "name": "ViridianForest_Gym_Layout",
+      "width": 15,
+      "height": 23,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_FuchsiaGym",
+      "border_filepath": "data/layouts/ViridianForest_Gym_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/ViridianForest_Gym_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
       "id": "LAYOUT_HOUSE5_FRLG",
       "name": "House5_Layout",
       "width": 11,
@@ -6764,7 +6777,7 @@
     {
       "id": "LAYOUT_VIRIDIAN_FOREST",
       "name": "ViridianForest_Layout",
-      "width": 54,
+      "width": 75,
       "height": 69,
       "border_width": 3,
       "border_height": 2,

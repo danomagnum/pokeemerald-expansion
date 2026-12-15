@@ -414,6 +414,15 @@ ViridianForest_EventScript_ItemPotion2::
 	finditem ITEM_POTION
 	end
 
+@ New item balls: Poké Balls for now, change the items later
+ViridianForest_EventScript_ItemPokeBall2::
+	finditem ITEM_POKE_BALL
+	end
+
+ViridianForest_EventScript_ItemPokeBall3::
+	finditem ITEM_POKE_BALL
+	end
+
 MtMoon_B2F_EventScript_ItemRevive::
 	finditem ITEM_REVIVE
 	end

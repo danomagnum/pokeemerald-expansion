@@ -1,0 +1,33 @@
+# Gyms
+
+This mod has one gym per type, 18 in all. Every gym is type-locked: when you walk in, you're sent back out unless every Pokémon in your party has the gym's type as one of its types (`check_gym_type` in each gym's `scripts.inc`). Any 8 badges are enough to get past the Route 22/23 badge guards to the Pokémon League.
+
+| Badge | Type | Location | Leader | Badge name | Map |
+|---|---|---|---|---|---|
+| 01 | Rock | Pewter City | Brock | Boulder Badge | `PewterCity_Gym_Frlg` |
+| 02 | Water | Cerulean City | Misty | Cascade Badge | `CeruleanCity_Gym_Frlg` |
+| 03 | Electric | Vermilion City | Lt. Surge | Thunder Badge | `VermilionCity_Gym_Frlg` |
+| 04 | Grass | Celadon City | Erika | Rainbow Badge | `CeladonCity_Gym_Frlg` |
+| 05 | Poison | Fuchsia City | Koga | Soul Badge | `FuchsiaCity_Gym_Frlg` |
+| 06 | Psychic | Saffron City | Sabrina | Marsh Badge | `SaffronCity_Gym_Frlg` |
+| 07 | Fire | Cinnabar Island | Blaine | Volcano Badge | `CinnabarIsland_Gym_Frlg` |
+| 08 | Ground | Viridian City | Giovanni | Earth Badge | `ViridianCity_Gym_Frlg` |
+| 09 | Flying | Route 13 | Skye | Gale Badge | `Route13_Gym_Frlg` |
+| 10 | Normal | Not implemented | Not implemented | | |
+| 11 | Fighting | Not implemented | Not implemented | | |
+| 12 | Bug | Viridian Forest | Silas | Husk Badge | `ViridianForest_Gym_Frlg` |
+| 13 | Ghost | Not implemented | Not implemented | | |
+| 14 | Steel | Not implemented | Not implemented | | |
+| 15 | Ice | Not implemented | Not implemented | | |
+| 16 | Dragon | Not implemented | Not implemented | | |
+| 17 | Dark | Not implemented | Not implemented | | |
+| 18 | Fairy | Not implemented | Not implemented | | |
+
+## Notes
+
+- **Badge flags:** badges 01–08 are the original `FLAG_BADGE01_GET`–`FLAG_BADGE08_GET`. Badges 09–18 are `FLAG_BADGE09_GET`–`FLAG_BADGE18_GET` (system flags `0x8D0`–`0x8D9`) in `include/constants/flags_frlg.h`. `GetBadgeCount()` (also a script special) counts all 18.
+- **Trainer card:** it still shows only the original 8 badge icons.
+- **New gyms:** Route 13 and Viridian Forest reuse a copy of the Fuchsia Gym layout. Each is reached by a warp on its route.
+- **Rewards:** Skye gives TM40 (Aerial Ace). Silas gives a SilverPowder.
+- **Editor:** gym trainers are grouped by gym in `tools/editor/gyms_frlg.json`.
+- **Badge requirements removed:** the Viridian Gym is open from the start, and every Pokémon obeys regardless of badges.
