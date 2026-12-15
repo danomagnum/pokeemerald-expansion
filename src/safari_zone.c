@@ -114,6 +114,13 @@ bool8 SafariZoneTakeStep(void)
         return FALSE;
     }
 
+#if IS_FRLG
+    // Steps don't count inside the Safari Zone's Dragon gym
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SAFARI_ZONE_GYM)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SAFARI_ZONE_GYM))
+        return FALSE;
+#endif
+
     DecrementFeederStepCounters();
     if (--sSafariZoneStepCounter == 0)
     {

@@ -661,11 +661,19 @@
 #define TRAINER_COOLTRAINER_DEAN                   649
 #define TRAINER_COOLTRAINER_MILES                  650
 #define TRAINER_LEADER_DUNCAN                      651
+// Safari Zone Gym (Dragon)
+#define TRAINER_DRAGON_TAMER_ROLAND                652
+#define TRAINER_DRAGON_TAMER_KANE                  653
+#define TRAINER_DRAGON_TAMER_MAXIM                 654
+#define TRAINER_DRAGON_TAMER_DESMOND               655
+#define TRAINER_DRAGON_TAMER_RHETT                 656
+#define TRAINER_DRAGON_TAMER_CALE                  657
+#define TRAINER_LEADER_ASTRID                      658
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 116 additional trainers (768 - 652) before trainer flag space overflows.
+//       only space for 109 additional trainers (768 - 659) before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      652
+#define TRAINERS_COUNT_FRLG                      659
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

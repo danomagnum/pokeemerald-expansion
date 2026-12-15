@@ -14416,3 +14416,155 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rest
 - Snore
 - Curse
+
+=== TRAINER_DRAGON_TAMER_ROLAND ===
+Name: ROLAND
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Dratini
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Dragonair
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_DRAGON_TAMER_KANE ===
+Name: KANE
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Bagon
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Shelgon
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_DRAGON_TAMER_MAXIM ===
+Name: MAXIM
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Vibrava
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Vibrava
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_DRAGON_TAMER_DESMOND ===
+Name: DESMOND
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Altaria
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Dragonair
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_DRAGON_TAMER_RHETT ===
+Name: RHETT
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Shelgon
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Flygon
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_DRAGON_TAMER_CALE ===
+Name: CALE
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Kingdra
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Altaria
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_LEADER_ASTRID ===
+Name: ASTRID
+Class: Leader Frlg
+Pic: Cooltrainer F
+Gender: Female
+Music: Serious
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Flygon
+Level: 37
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Dragon Claw
+- Earthquake
+- Crunch
+- Sand Tomb
+
+Altaria
+Level: 38
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Dragon Dance
+- Dragon Claw
+- Refresh
+- Sing
+
+Kingdra
+Level: 38
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Dragon Breath
+- Surf
+- Smokescreen
+- Agility
+
+Salamence
+Level: 39
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Dragon Claw
+- Crunch
+- Fly
+- Scary Face
+
+Dragonite @ Sitrus Berry
+Level: 41
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Outrage
+- Thunderbolt
+- Fire Blast
+- Dragon Dance

@@ -37,3 +37,11 @@ SafariZone_West_Text_AreaSign::
 	.string "AREA 3\n"
 	.string "EAST: CENTER AREA$"
 
+SafariZone_West_EventScript_GymSign::
+	msgbox SafariZone_West_Text_GymSign, MSGBOX_SIGN
+	end
+
+SafariZone_West_Text_GymSign::
+	.string "SAFARI ZONE POKéMON GYM\n"
+	.string "LEADER: ASTRID\l"
+	.string "The Fearsome DRAGON-type Tamer!$"

@@ -160,6 +160,19 @@
         "TRAINER_COOLTRAINER_MILES",
         "TRAINER_LEADER_DUNCAN"
       ]
+    },
+    {
+      "name": "Safari Zone Gym",
+      "type": "Dragon",
+      "trainers": [
+        "TRAINER_DRAGON_TAMER_ROLAND",
+        "TRAINER_DRAGON_TAMER_KANE",
+        "TRAINER_DRAGON_TAMER_MAXIM",
+        "TRAINER_DRAGON_TAMER_DESMOND",
+        "TRAINER_DRAGON_TAMER_RHETT",
+        "TRAINER_DRAGON_TAMER_CALE",
+        "TRAINER_LEADER_ASTRID"
+      ]
     }
   ]
 }
