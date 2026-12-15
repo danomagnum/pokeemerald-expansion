@@ -715,6 +715,7 @@ static bool8 HandleStartMenuInput(void)
             && gMenuCallback != StartMenuSafariZoneRetireCallback
             && gMenuCallback != StartMenuBattlePyramidRetireCallback
             && gMenuCallback != StartMenuHealCallback
+            && gMenuCallback != StartMenuRepelCallback
             && gMenuCallback != StartMenuFieldMoveCallback)
         {
            FadeScreen(FADE_TO_BLACK, 0);

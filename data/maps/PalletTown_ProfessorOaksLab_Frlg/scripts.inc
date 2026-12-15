@@ -477,8 +477,55 @@ PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle::
 	fadedefaultbgm
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4
 	setflag FLAG_BEAT_RIVAL_IN_OAKS_LAB
+	@ No Oak's Parcel: Oak calls the player over and hands out the Pokedex now
+	msgbox PalletTown_ProfessorOaksLab_Text_OakComeHere
+	closemessage
+	call_if_eq VAR_TEMP_2, 1, PalletTown_ProfessorOaksLab_EventScript_PlayerWalkToOakLeft
+	call_if_eq VAR_TEMP_2, 2, PalletTown_ProfessorOaksLab_EventScript_PlayerWalkToOakMid
+	call_if_eq VAR_TEMP_2, 3, PalletTown_ProfessorOaksLab_EventScript_PlayerWalkToOakRight
+	setvar VAR_FACING, DIR_NORTH
+	call PalletTown_ProfessorOaksLab_EventScript_DexScene
 	releaseall
 	end
+
+PalletTown_ProfessorOaksLab_EventScript_PlayerWalkToOakLeft::
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerWalkToOakLeft
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_PlayerWalkToOakMid::
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerWalkToOakMid
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_PlayerWalkToOakRight::
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerWalkToOakRight
+	waitmovement 0
+	return
+
+@ From the exit row (x 5-7, y 8) to just below Oak (6,4)
+PalletTown_ProfessorOaksLab_Movement_PlayerWalkToOakLeft::
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_PlayerWalkToOakMid::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_PlayerWalkToOakRight::
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
 
 PalletTown_ProfessorOaksLab_EventScript_RivalExitAfterBattleLeft::
 	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleLeft
@@ -573,8 +620,8 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	goto_if_set FLAG_SYS_GAME_CLEAR, PalletTown_ProfessorOaksLab_EventScript_TryStartNationalDexScene
 	goto_if_eq VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6, PalletTown_ProfessorOaksLab_EventScript_RatePokedexOrTryGiveBalls
-	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
-	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
+	@ No Oak's Parcel: once the rival battle is over, Oak hands over the Pokedex
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_OakCanReachNextTownWithMon
 	msgbox PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose
 	release
@@ -596,15 +643,12 @@ PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
-	msgbox PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe
-	textcolor NPC_TEXT_COLOR_NEUTRAL
-	playfanfare MUS_OBTAIN_TMHM
-	message PalletTown_ProfessorOaksLab_Text_DeliveredOaksParcel
-	waitmessage
-	waitfanfare
-	call EventScript_RestorePrevTextColor
-	removeitem ITEM_OAKS_PARCEL
-	msgbox PalletTown_ProfessorOaksLab_Text_OakCustomBallIOrdered
+	call PalletTown_ProfessorOaksLab_EventScript_DexScene
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_DexScene::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakAlmostForgot
 	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalGramps
 	closemessage
@@ -680,8 +724,7 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1
 	setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 1
 	setvar VAR_MAP_SCENE_ROUTE22, 1
-	release
-	end
+	return
 
 PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverNorth::
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesOver
@@ -1437,24 +1480,17 @@ PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow::
 	.string "POKéMON by making it battle.\p"
 	.string "It has to battle for it to grow.$"
 
-PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe::
+PalletTown_ProfessorOaksLab_Text_OakComeHere::
+	.string "OAK: {PLAYER}!\n"
+	.string "Wait! Come over here!$"
+
+PalletTown_ProfessorOaksLab_Text_OakAlmostForgot::
 	.string "OAK: Oh, {PLAYER}!\n"
-	.string "How is my old POKéMON?\p"
-	.string "Well, it seems to be growing more\n"
-	.string "attached to you.\p"
-	.string "You must be talented as a POKéMON\n"
-	.string "TRAINER.\p"
-	.string "What's that?\n"
-	.string "You have something for me?$"
-
-PalletTown_ProfessorOaksLab_Text_DeliveredOaksParcel::
-	.string "{PLAYER} delivered OAK'S PARCEL.$"
-
-PalletTown_ProfessorOaksLab_Text_OakCustomBallIOrdered::
-	.string "Ah! \n"
-	.string "It's the custom POKé BALL!\p"
-	.string "I had it on order.\n"
-	.string "Thank you!$"
+	.string "Your POKéMON looks happy with you.\p"
+	.string "Oh, right! I almost forgot!\n"
+	.string "I have something for you two.\p"
+	.string "Let me call {RIVAL} back\n"
+	.string "over here…$"
 
 PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo::
 	.string "OAK: Oh, right!\n"

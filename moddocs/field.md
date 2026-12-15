@@ -66,6 +66,7 @@ The party checks are `GetPartyCutterSlot`, `GetPartySurferSlot` and `GetPartyStr
 
 - **Field moves from the party menu:** Cut, Surf, Strength, Fly and Flash no longer need badges.
 - **Running shoes:** you have them from the start of a new game.
+- **No Oak's Parcel:** right after the rival battle in the lab, Oak calls you over, your rival comes back, and Oak hands you both a Pokédex plus five Poké Balls for you. If that scene is ever skipped, talking to Oak starts it. The Viridian Mart clerk just sells things; there is no parcel errand. The changes are in `PalletTown_ProfessorOaksLab_Frlg/scripts.inc` and `ViridianCity_Mart_Frlg/scripts.inc`.
 - **DexNav:** it's in the normal start menu from the start (`FLAG_DEXNAV_GET`).
 - **Instant text:** Options → Text Speed has an INSTANT setting. Setting `FLAG_INSTANT_TEXT` forces instant text regardless of the menu.
 - **Trainers only battle when talked to:** while `FLAG_NO_TRAINER_SEE` is set (`OW_FLAG_NO_TRAINER_SEE`), trainers don't spot you. It's off by default. Toggle it from the debug menu (Flags → Toggle Trainer See OFF) or with `setflag`/`clearflag`.
