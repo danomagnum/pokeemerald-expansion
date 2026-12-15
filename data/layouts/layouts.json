@@ -5943,6 +5943,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_CELADON_CITY_NORMAL_GYM",
+      "name": "CeladonCity_NormalGym_Layout",
+      "width": 15,
+      "height": 23,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_FuchsiaGym",
+      "border_filepath": "data/layouts/CeladonCity_NormalGym_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/CeladonCity_NormalGym_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
       "id": "LAYOUT_LAVENDER_TOWN_GYM",
       "name": "LavenderTown_Gym_Layout",
       "width": 15,

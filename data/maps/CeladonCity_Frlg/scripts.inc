@@ -216,3 +216,11 @@ CeladonCity_Text_SomeoneStoleSilphScope::
 	.string "But I lost sight of him!\n"
 	.string "Where'd he go?$"
 
+CeladonCity_EventScript_NormalGymSign::
+	msgbox CeladonCity_Text_NormalGymSign, MSGBOX_SIGN
+	end
+
+CeladonCity_Text_NormalGymSign::
+	.string "CELADON CITY POKéMON GYM\n"
+	.string "LEADER: DUNCAN\l"
+	.string "The Steady NORMAL-type Champion!$"

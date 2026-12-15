@@ -147,6 +147,19 @@
         "TRAINER_CHANNELER_ROSE",
         "TRAINER_LEADER_SELENE"
       ]
+    },
+    {
+      "name": "Celadon City Gym",
+      "type": "Normal",
+      "trainers": [
+        "TRAINER_COOLTRAINER_GRANT",
+        "TRAINER_COOLTRAINER_LUCAS",
+        "TRAINER_COOLTRAINER_OSCAR",
+        "TRAINER_COOLTRAINER_PERCY",
+        "TRAINER_COOLTRAINER_DEAN",
+        "TRAINER_COOLTRAINER_MILES",
+        "TRAINER_LEADER_DUNCAN"
+      ]
     }
   ]
 }

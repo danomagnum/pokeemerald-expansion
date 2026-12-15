@@ -653,11 +653,19 @@
 #define TRAINER_CHANNELER_ROSE                     643
 #define TRAINER_LEADER_SELENE                      644
 
+// Celadon City Gym (Normal)
+#define TRAINER_COOLTRAINER_GRANT                  645
+#define TRAINER_COOLTRAINER_LUCAS                  646
+#define TRAINER_COOLTRAINER_OSCAR                  647
+#define TRAINER_COOLTRAINER_PERCY                  648
+#define TRAINER_COOLTRAINER_DEAN                   649
+#define TRAINER_COOLTRAINER_MILES                  650
+#define TRAINER_LEADER_DUNCAN                      651
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 123 additional trainers (768 - 645) before trainer flag space overflows.
+//       only space for 116 additional trainers (768 - 652) before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      645
+#define TRAINERS_COUNT_FRLG                      652
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

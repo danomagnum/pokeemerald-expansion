@@ -83,18 +83,19 @@ def main(spec):
     warp_id = len(h['warp_events'])
     h['warp_events'].append({"x": 0, "y": 0, "elevation": 3, "dest_map": MAP, "dest_warp_id": "1"})
     hs = g['host_script_prefix']
+    sign = g.get('sign_label', 'GymSign')  # use another label if the host map already has a GymSign
     h['bg_events'].append({"type": "sign", "x": 0, "y": 0, "elevation": 0,
-                           "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY", "script": f"{hs}_EventScript_GymSign"})
+                           "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY", "script": f"{hs}_EventScript_{sign}"})
     save(hp, h)
     sp = f'data/maps/{host}/scripts.inc'
     s = open(sp).read().rstrip('\n')
     s += f"""
 
-{hs}_EventScript_GymSign::
-	msgbox {hs}_Text_GymSign, MSGBOX_SIGN
+{hs}_EventScript_{sign}::
+	msgbox {hs}_Text_{sign}, MSGBOX_SIGN
 	end
 
-{hs}_Text_GymSign::
+{hs}_Text_{sign}::
 	.string "{g['place'].upper()} POKéMON GYM\\n"
 	.string "LEADER: {L['name']}\\l"
 	.string "{g['sign_tagline']}$"
@@ -136,6 +137,8 @@ def main(spec):
     op = 'include/constants/opponents_frlg.h'
     ids = [t['tid'] for t in trainers] + [L['tid']]
     s = open(op).read()
+    for t in ids:
+        assert f"#define {t} " not in s, f"{t} already exists, pick another name"
     prev_count = f"#define TRAINERS_COUNT_FRLG                      {first}"
     assert prev_count in s
     add = f"// {g['place']} Gym ({T.title()})\n" + '\n'.join(f'#define {t:<42} {first + i}' for i, t in enumerate(ids)) + "\n"
