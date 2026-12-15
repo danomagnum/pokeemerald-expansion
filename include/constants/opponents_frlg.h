@@ -669,11 +669,19 @@
 #define TRAINER_DRAGON_TAMER_RHETT                 656
 #define TRAINER_DRAGON_TAMER_CALE                  657
 #define TRAINER_LEADER_ASTRID                      658
+// Route 20 Gym (Ice)
+#define TRAINER_SWIMMER_F_BRYNN                    659
+#define TRAINER_SWIMMER_F_NEVA                     660
+#define TRAINER_SWIMMER_F_ISOLDE                   661
+#define TRAINER_SWIMMER_F_SIGRID                   662
+#define TRAINER_SWIMMER_F_LUMI                     663
+#define TRAINER_SWIMMER_F_KAIA                     664
+#define TRAINER_LEADER_FRIEDA                      665
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 109 additional trainers (768 - 659) before trainer flag space overflows.
+//       only space for 102 additional trainers (768 - 666) before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      659
+#define TRAINERS_COUNT_FRLG                      666
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

@@ -921,6 +921,7 @@ gStdScripts_End::
 	.include "data/maps/FuchsiaCity_Mart_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_SafariZone_Office_Frlg/scripts.inc"
 	.include "data/maps/FuchsiaCity_Gym_Frlg/scripts.inc"
+	.include "data/maps/Route20_Gym_Frlg/scripts.inc"
 	.include "data/maps/SafariZone_Gym_Frlg/scripts.inc"
 	.include "data/maps/CeladonCity_NormalGym_Frlg/scripts.inc"
 	.include "data/maps/LavenderTown_Gym_Frlg/scripts.inc"

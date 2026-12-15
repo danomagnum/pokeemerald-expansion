@@ -173,6 +173,19 @@
         "TRAINER_DRAGON_TAMER_CALE",
         "TRAINER_LEADER_ASTRID"
       ]
+    },
+    {
+      "name": "Route 20 Gym",
+      "type": "Ice",
+      "trainers": [
+        "TRAINER_SWIMMER_F_BRYNN",
+        "TRAINER_SWIMMER_F_NEVA",
+        "TRAINER_SWIMMER_F_ISOLDE",
+        "TRAINER_SWIMMER_F_SIGRID",
+        "TRAINER_SWIMMER_F_LUMI",
+        "TRAINER_SWIMMER_F_KAIA",
+        "TRAINER_LEADER_FRIEDA"
+      ]
     }
   ]
 }

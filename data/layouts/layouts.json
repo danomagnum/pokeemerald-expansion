@@ -5943,6 +5943,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_ROUTE20_GYM",
+      "name": "Route20_Gym_Layout",
+      "width": 15,
+      "height": 23,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_FuchsiaGym",
+      "border_filepath": "data/layouts/Route20_Gym_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Route20_Gym_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
       "id": "LAYOUT_SAFARI_ZONE_GYM",
       "name": "SafariZone_Gym_Layout",
       "width": 15,
@@ -6700,7 +6713,7 @@
       "id": "LAYOUT_ROUTE20",
       "name": "Route20_Layout",
       "width": 120,
-      "height": 20,
+      "height": 28,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",

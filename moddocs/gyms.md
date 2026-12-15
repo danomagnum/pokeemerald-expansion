@@ -18,7 +18,7 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 | 12 | Bug | Viridian Forest | Silas | Husk Badge | `ViridianForest_Gym_Frlg` |
 | 13 | Ghost | Lavender Town | Selene | Shade Badge | `LavenderTown_Gym_Frlg` |
 | 14 | Steel | Not implemented | Not implemented | | |
-| 15 | Ice | Not implemented | Not implemented | | |
+| 15 | Ice | Route 20 | Frieda | Frost Badge | `Route20_Gym_Frlg` |
 | 16 | Dragon | Safari Zone (West area) | Astrid | Scale Badge | `SafariZone_Gym_Frlg` |
 | 17 | Dark | Not implemented | Not implemented | | |
 | 18 | Fairy | Not implemented | Not implemented | | |
@@ -27,9 +27,9 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 
 - **Badge flags:** badges 01–08 are the original `FLAG_BADGE01_GET`–`FLAG_BADGE08_GET`. Badges 09–18 are `FLAG_BADGE09_GET`–`FLAG_BADGE18_GET` (system flags `0x8D0`–`0x8D9`) in `include/constants/flags_frlg.h`. `GetBadgeCount()` (also a script special) counts all 18.
 - **Trainer card:** it still shows only the original 8 badge icons.
-- **Rewards:** Skye gives TM40 (Aerial Ace). Silas gives a SilverPowder. Koichi still lets you pick Hitmonlee or Hitmonchan. Selene gives TM30 (Shadow Ball). Duncan gives TM42 (Facade). Astrid gives TM02 (Dragon Claw).
+- **Rewards:** Skye gives TM40 (Aerial Ace). Silas gives a SilverPowder. Koichi still lets you pick Hitmonlee or Hitmonchan. Selene gives TM30 (Shadow Ball). Duncan gives TM42 (Facade). Astrid gives TM02 (Dragon Claw). Frieda gives TM13 (Ice Beam).
 - **Fighting Dojo:** the existing Saffron dojo became the Fighting gym. It kept its four Black Belts, and Koichi became the leader with a bigger team.
-- **New gyms:** Route 13, Viridian Forest, Lavender Town, the Celadon Normal gym and the Safari Zone each have their own copy of the Fuchsia Gym layout. You reach each one through a warp on its outside map, which also has a gym sign. To add another, run `tools/editor/make_gym.py` with a spec file.
+- **New gyms:** Route 13, Viridian Forest, Lavender Town, the Celadon Normal gym, the Safari Zone and Route 20 each have their own copy of the Fuchsia Gym layout. You reach each one through a warp on its outside map, which also has a gym sign. To add another, run `tools/editor/make_gym.py` with a spec file.
 - **Safari Zone gym:** your Safari steps are paused inside the gym (`SafariZoneTakeStep` in `src/safari_zone.c`) and start again when you leave.
 - **Editor:** gym trainers are grouped by gym in `tools/editor/gyms_frlg.json`.
 - **Badge requirements removed:** the Viridian Gym is open from the start, and every Pokémon obeys regardless of badges.

@@ -151,3 +151,12 @@ Route20_Text_MistyTrainsHere::
 	.string "are common sights in these parts.\p"
 	.string "They say that MISTY of the\n"
 	.string "CERULEAN GYM trains here.$"
+
+Route20_EventScript_GymSign::
+	msgbox Route20_Text_GymSign, MSGBOX_SIGN
+	end
+
+Route20_Text_GymSign::
+	.string "ROUTE 20 POKéMON GYM\n"
+	.string "LEADER: FRIEDA\l"
+	.string "The Frozen ICE-type Sentinel!$"
