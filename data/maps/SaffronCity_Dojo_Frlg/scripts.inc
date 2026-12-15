@@ -1,5 +1,16 @@
 SaffronCity_Dojo_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SaffronCity_Dojo_OnFrame_TypeCheck
 	.byte 0
+
+@ Fighting gym: runs once each time you enter (VAR_TEMP_F resets on every map change)
+SaffronCity_Dojo_OnFrame_TypeCheck:
+	map_script_2 VAR_TEMP_F, 0, SaffronCity_Dojo_EventScript_TypeCheck
+	.2byte 0
+
+SaffronCity_Dojo_EventScript_TypeCheck::
+	setvar VAR_TEMP_F, 1
+	check_gym_type TYPE_FIGHTING
+	end
 
 SaffronCity_Dojo_EventScript_TriggerMasterBattleLeft::
 	lockall
@@ -144,8 +155,10 @@ SaffronCity_Dojo_EventScript_MasterKoichiAlreadyGotHitmon::
 	release
 	end
 
+@ Fighting gym leader: FISTBADGE (FLAG_BADGE11_GET), then the Hitmon prize as before
 SaffronCity_Dojo_EventScript_DefeatedMasterKoichi::
 	setvar VAR_MAP_SCENE_SAFFRON_CITY_DOJO, 1
+	setflag FLAG_BADGE11_GET
 	release
 	end
 
@@ -159,7 +172,9 @@ SaffronCity_Dojo_Text_MasterKoichiIntro::
 
 SaffronCity_Dojo_Text_MasterKoichiDefeat::
 	.string "Hwa!\n"
-	.string "Arrgh! Beaten!$"
+	.string "Arrgh! Beaten!\p"
+	.string "You have earned it!\n"
+	.string "Take the FISTBADGE!$"
 
 SaffronCity_Dojo_Text_ChoosePrizedFightingMon::
 	.string "Indeed, I have lost!\p"
@@ -249,5 +264,6 @@ SaffronCity_Dojo_Text_GoesAroundComesAround::
 	.string "What goes around comes around.$"
 
 SaffronCity_Dojo_Text_FightingDojo::
-	.string "FIGHTING DOJO$"
+	.string "FIGHTING DOJO POKéMON GYM\n"
+	.string "LEADER: KOICHI$"
 

@@ -14,7 +14,7 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 | 08 | Ground | Viridian City | Giovanni | Earth Badge | `ViridianCity_Gym_Frlg` |
 | 09 | Flying | Route 13 | Skye | Gale Badge | `Route13_Gym_Frlg` |
 | 10 | Normal | Not implemented | Not implemented | | |
-| 11 | Fighting | Not implemented | Not implemented | | |
+| 11 | Fighting | Saffron City (Fighting Dojo) | Koichi (Karate Master) | Fist Badge | `SaffronCity_Dojo_Frlg` |
 | 12 | Bug | Viridian Forest | Silas | Husk Badge | `ViridianForest_Gym_Frlg` |
 | 13 | Ghost | Not implemented | Not implemented | | |
 | 14 | Steel | Not implemented | Not implemented | | |
@@ -27,7 +27,7 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 
 - **Badge flags:** badges 01–08 are the original `FLAG_BADGE01_GET`–`FLAG_BADGE08_GET`. Badges 09–18 are `FLAG_BADGE09_GET`–`FLAG_BADGE18_GET` (system flags `0x8D0`–`0x8D9`) in `include/constants/flags_frlg.h`. `GetBadgeCount()` (also a script special) counts all 18.
 - **Trainer card:** it still shows only the original 8 badge icons.
-- **New gyms:** Route 13 and Viridian Forest reuse a copy of the Fuchsia Gym layout. Each is reached by a warp on its route.
-- **Rewards:** Skye gives TM40 (Aerial Ace). Silas gives a SilverPowder.
+- **Rewards:** Skye gives TM40 (Aerial Ace). Silas gives a SilverPowder. Koichi still lets you pick Hitmonlee or Hitmonchan.
+- **Fighting Dojo:** the existing Saffron dojo became the Fighting gym. It kept its four Black Belts, and Koichi became the leader with a bigger team.
 - **Editor:** gym trainers are grouped by gym in `tools/editor/gyms_frlg.json`.
 - **Badge requirements removed:** the Viridian Gym is open from the start, and every Pokémon obeys regardless of badges.

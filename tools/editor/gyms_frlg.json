@@ -123,6 +123,17 @@
         "TRAINER_BUG_CATCHER_BRODY",
         "TRAINER_LEADER_SILAS"
       ]
+    },
+    {
+      "name": "Saffron Fighting Dojo",
+      "type": "Fighting",
+      "trainers": [
+        "TRAINER_BLACK_BELT_HITOSHI",
+        "TRAINER_BLACK_BELT_HIDEKI",
+        "TRAINER_BLACK_BELT_AARON",
+        "TRAINER_BLACK_BELT_MIKE",
+        "TRAINER_BLACK_BELT_KOICHI"
+      ]
     }
   ]
 }
