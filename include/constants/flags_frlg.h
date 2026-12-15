@@ -1196,7 +1196,7 @@
 #define FLAG_PERMA_REPEL                0x4AC // OW_FLAG_PERMA_REPEL: start menu REPEL is on (was unused)
 #define FLAG_DEFEATED_SKYE              0x4AD // Route 13 Gym leader beaten (was unused)
 #define FLAG_GOT_TM40_FROM_SKYE         0x4AE // Route 13 Gym reward (was unused)
-#define FLAG_UNUSED_0x4AF               0x4AF // Unused Flag
+#define FLAG_NO_COLLISION               0x4AF // OW_FLAG_NO_COLLISION: walk through walls when set (was unused)
 
 // Boss clear flags, 1200
 #define FLAG_DEFEATED_BROCK           0x4B0
