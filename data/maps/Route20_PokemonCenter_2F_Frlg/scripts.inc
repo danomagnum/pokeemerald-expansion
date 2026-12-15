@@ -1,0 +1,6 @@
+Route20_PokemonCenter_2F_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, CableClub_OnFrame_Frlg
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, CableClub_OnWarp_Frlg
+	map_script MAP_SCRIPT_ON_LOAD, CableClub_OnLoad_Frlg
+	map_script MAP_SCRIPT_ON_TRANSITION, CableClub_OnTransition_Frlg
+	.byte 0

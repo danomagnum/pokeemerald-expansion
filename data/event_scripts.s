@@ -970,6 +970,8 @@ gStdScripts_End::
 	.include "data/maps/Route8_WestEntrance_Frlg/scripts.inc"
 	.include "data/maps/Route10_PokemonCenter_1F_Frlg/scripts.inc"
 	.include "data/maps/Route10_PokemonCenter_2F_Frlg/scripts.inc"
+	.include "data/maps/Route20_PokemonCenter_1F_Frlg/scripts.inc"
+	.include "data/maps/Route20_PokemonCenter_2F_Frlg/scripts.inc"
 	.include "data/maps/Route11_EastEntrance_1F_Frlg/scripts.inc"
 	.include "data/maps/Route11_EastEntrance_2F_Frlg/scripts.inc"
 	.include "data/maps/Route12_NorthEntrance_1F_Frlg/scripts.inc"
