@@ -17,6 +17,11 @@ IndigoPlateau_PokemonCenter_1F_EventScript_CheckBlockDoor::
 IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuard::
 	lock
 	faceplayer
+	@ Same rule as the last Route 23 guard: any NUM_BADGES_FOR_LEAGUE (8) of the 18 badges
+	setvar VAR_TEMP_1, NUM_BADGES_FOR_LEAGUE
+	buffernumberstring STR_VAR_1, VAR_TEMP_1
+	specialvar VAR_RESULT, GetBadgeCount
+	goto_if_lt VAR_RESULT, NUM_BADGES_FOR_LEAGUE, Route23_EventScript_MissingBadge
 	specialvar VAR_RESULT, IsNationalPokedexEnabled
 	goto_if_eq VAR_RESULT, TRUE, IndigoPlateau_PokemonCenter_1F_EventScript_CheckSeviiIslandComplete
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck
@@ -32,6 +37,33 @@ IndigoPlateau_PokemonCenter_1F_EventScript_CheckSeviiIslandComplete::
 IndigoPlateau_PokemonCenter_1F_EventScript_SeviiIslandComplete::
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck
 	release
+	end
+
+@ Coord triggers in front of the Elite Four door: without 8 badges the
+@ guard stops you and you step back down. VAR_TEMP_0 is always 0 on entry.
+IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuardTrigger::
+	lockall
+	specialvar VAR_RESULT, GetBadgeCount
+	goto_if_ge VAR_RESULT, NUM_BADGES_FOR_LEAGUE, IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuardTriggerPass
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_LEAGUE_DOOR_GUARD, Common_Movement_FacePlayer
+	waitmovement 0
+	setvar VAR_TEMP_1, NUM_BADGES_FOR_LEAGUE
+	buffernumberstring STR_VAR_1, VAR_TEMP_1
+	message Text_OnlyPassWithBadgeDontHaveYet
+	waitmessage
+	playse SE_BOO
+	waitbuttonpress
+	closemessage
+	waitse
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+
+IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuardTriggerPass::
+	setvar VAR_TEMP_0, 1
+	releaseall
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_GymGuy::
