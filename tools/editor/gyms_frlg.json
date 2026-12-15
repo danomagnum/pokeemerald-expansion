@@ -199,6 +199,19 @@
         "TRAINER_ENGINEER_ALLOY",
         "TRAINER_LEADER_BRANDT"
       ]
+    },
+    {
+      "name": "Route 25 Gym",
+      "type": "Dark",
+      "trainers": [
+        "TRAINER_BIKER_SLADE",
+        "TRAINER_BIKER_FANG",
+        "TRAINER_BIKER_CROW",
+        "TRAINER_BIKER_RAZOR",
+        "TRAINER_BIKER_HOLT",
+        "TRAINER_BIKER_KNOX",
+        "TRAINER_LEADER_VANCE"
+      ]
     }
   ]
 }

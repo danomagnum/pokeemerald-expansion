@@ -5943,6 +5943,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_ROUTE25_GYM",
+      "name": "Route25_Gym_Layout",
+      "width": 15,
+      "height": 23,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_FuchsiaGym",
+      "border_filepath": "data/layouts/Route25_Gym_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Route25_Gym_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
       "id": "LAYOUT_VERMILION_CITY_STEEL_GYM",
       "name": "VermilionCity_SteelGym_Layout",
       "width": 15,
@@ -6790,7 +6803,7 @@
     {
       "id": "LAYOUT_ROUTE25",
       "name": "Route25_Layout",
-      "width": 72,
+      "width": 73,
       "height": 20,
       "border_width": 2,
       "border_height": 2,

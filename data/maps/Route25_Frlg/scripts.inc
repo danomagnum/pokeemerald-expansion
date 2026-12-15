@@ -128,3 +128,11 @@ Route25_Text_AreYouHereAlone::
 	.string "If you're out at CERULEAN's cape…\n"
 	.string "Well, it should be as a couple.$"
 
+Route25_EventScript_GymSign::
+	msgbox Route25_Text_GymSign, MSGBOX_SIGN
+	end
+
+Route25_Text_GymSign::
+	.string "ROUTE 25 POKéMON GYM\n"
+	.string "LEADER: VANCE\l"
+	.string "The Shadowy DARK-type Outlaw!$"

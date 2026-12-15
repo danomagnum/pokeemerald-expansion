@@ -685,11 +685,19 @@
 #define TRAINER_ENGINEER_WELDON                    670
 #define TRAINER_ENGINEER_ALLOY                     671
 #define TRAINER_LEADER_BRANDT                      672
+// Route 25 Gym (Dark)
+#define TRAINER_BIKER_SLADE                        673
+#define TRAINER_BIKER_FANG                         674
+#define TRAINER_BIKER_CROW                         675
+#define TRAINER_BIKER_RAZOR                        676
+#define TRAINER_BIKER_HOLT                         677
+#define TRAINER_BIKER_KNOX                        678
+#define TRAINER_LEADER_VANCE                       679
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 95 additional trainers (768 - 673) before trainer flag space overflows.
+//       only space for 88 additional trainers (768 - 680) before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      673
+#define TRAINERS_COUNT_FRLG                      680
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H
