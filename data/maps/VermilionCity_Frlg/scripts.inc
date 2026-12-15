@@ -315,6 +315,17 @@ VermilionCity_Text_GymSign::
 	.string "LEADER: LT. SURGE\l"
 	.string "The Lightning American!$"
 
+Route13_EventScript_GymSign::
+	lockall
+	msgbox Route13_Text_GymSign
+	releaseall
+	end
+
+Route13_Text_GymSign::
+	.string "ROUTE 13 POKéMON GYM\n"
+	.string "LEADER: SOMEONE\l"
+	.string "Flying Types Only!$"
+
 VermilionCity_Text_VermilionHarbor::
 	.string "VERMILION HARBOR$"
 

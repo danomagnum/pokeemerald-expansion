@@ -1194,8 +1194,8 @@
 #define FLAG_EXP_SHARE                  0x4AA // I_EXP_SHARE_FLAG: whole party gains Exp. when set (was unused)
 #define FLAG_INSTANT_TEXT               0x4AB // FLAG_TEXT_SPEED_INSTANT: instant text when set (was unused)
 #define FLAG_PERMA_REPEL                0x4AC // OW_FLAG_PERMA_REPEL: start menu REPEL is on (was unused)
-#define FLAG_UNUSED_0x4AD               0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE               0x4AE // Unused Flag
+#define FLAG_DEFEATED_SKYE              0x4AD // Route 13 Gym leader beaten (was unused)
+#define FLAG_GOT_TM40_FROM_SKYE         0x4AE // Route 13 Gym reward (was unused)
 #define FLAG_UNUSED_0x4AF               0x4AF // Unused Flag
 
 // Boss clear flags, 1200
@@ -1334,7 +1334,10 @@
 #define FLAG_BADGE06_GET                                            (SYS_FLAGS + 0x25)
 #define FLAG_BADGE07_GET                                            (SYS_FLAGS + 0x26)
 #define FLAG_BADGE08_GET                                            (SYS_FLAGS + 0x27)
-#define NUM_BADGES                                                  (1 + FLAG_BADGE08_GET - FLAG_BADGE01_GET)
+#define NUM_BADGES                                                  (1 + FLAG_BADGE08_GET - FLAG_BADGE01_GET) // the original 8 (trainer card icons)
+// One gym per type: badges 1-8 above plus FLAG_BADGE09_GET-FLAG_BADGE18_GET (SYS_FLAGS + 0xD0-0xD9), listed in gAllBadgeFlags
+#define NUM_ALL_BADGES                                              18
+#define NUM_BADGES_FOR_LEAGUE                                       8 // any 8 badges get you past Route 23
 
 #define FLAG_SYS_POKEMON_GET                                        (SYS_FLAGS + 0x28)
 #define FLAG_SYS_POKEDEX_GET                                        (SYS_FLAGS + 0x29)
@@ -1440,16 +1443,16 @@
 #define FLAG_0x8CD                                                  (SYS_FLAGS + 0xCD)
 #define FLAG_0x8CE                                                  (SYS_FLAGS + 0xCE)
 #define FLAG_0x8CF                                                  (SYS_FLAGS + 0xCF)
-#define FLAG_0x8D0                                                  (SYS_FLAGS + 0xD0)
-#define FLAG_0x8D1                                                  (SYS_FLAGS + 0xD1)
-#define FLAG_0x8D2                                                  (SYS_FLAGS + 0xD2)
-#define FLAG_0x8D3                                                  (SYS_FLAGS + 0xD3)
-#define FLAG_0x8D4                                                  (SYS_FLAGS + 0xD4)
-#define FLAG_0x8D5                                                  (SYS_FLAGS + 0xD5)
-#define FLAG_0x8D6                                                  (SYS_FLAGS + 0xD6)
-#define FLAG_0x8D7                                                  (SYS_FLAGS + 0xD7)
-#define FLAG_0x8D8                                                  (SYS_FLAGS + 0xD8)
-#define FLAG_0x8D9                                                  (SYS_FLAGS + 0xD9)
+#define FLAG_BADGE09_GET                                            (SYS_FLAGS + 0xD0) // Flying gym (was FLAG_0x8D0)
+#define FLAG_BADGE10_GET                                            (SYS_FLAGS + 0xD1) // Normal gym (was FLAG_0x8D1)
+#define FLAG_BADGE11_GET                                            (SYS_FLAGS + 0xD2) // Fighting gym (was FLAG_0x8D2)
+#define FLAG_BADGE12_GET                                            (SYS_FLAGS + 0xD3) // Bug gym (was FLAG_0x8D3)
+#define FLAG_BADGE13_GET                                            (SYS_FLAGS + 0xD4) // Ghost gym (was FLAG_0x8D4)
+#define FLAG_BADGE14_GET                                            (SYS_FLAGS + 0xD5) // Steel gym (was FLAG_0x8D5)
+#define FLAG_BADGE15_GET                                            (SYS_FLAGS + 0xD6) // Ice gym (was FLAG_0x8D6)
+#define FLAG_BADGE16_GET                                            (SYS_FLAGS + 0xD7) // Dragon gym (was FLAG_0x8D7)
+#define FLAG_BADGE17_GET                                            (SYS_FLAGS + 0xD8) // Dark gym (was FLAG_0x8D8)
+#define FLAG_BADGE18_GET                                            (SYS_FLAGS + 0xD9) // Fairy gym (was FLAG_0x8D9)
 #define FLAG_0x8DA                                                  (SYS_FLAGS + 0xDA)
 #define FLAG_0x8DB                                                  (SYS_FLAGS + 0xDB)
 #define FLAG_0x8DC                                                  (SYS_FLAGS + 0xDC)

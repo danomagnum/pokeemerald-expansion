@@ -46,4 +46,11 @@ extern u16 gSpecialVar_Unused_0x8014;
 
 extern const u16 gBadgeFlags[NUM_BADGES];
 
+#ifndef NUM_ALL_BADGES
+#define NUM_ALL_BADGES NUM_BADGES
+#define NUM_BADGES_FOR_LEAGUE NUM_BADGES
+#endif
+extern const u16 gAllBadgeFlags[NUM_ALL_BADGES];
+u16 GetBadgeCount(void);
+
 #endif // GUARD_EVENT_DATA_H

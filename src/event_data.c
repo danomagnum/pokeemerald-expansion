@@ -48,6 +48,44 @@ const u16 gBadgeFlags[NUM_BADGES] =
     FLAG_BADGE08_GET,
 };
 
+// Every badge, one gym per type (FRLG); same as gBadgeFlags elsewhere
+const u16 gAllBadgeFlags[NUM_ALL_BADGES] =
+{
+    FLAG_BADGE01_GET,
+    FLAG_BADGE02_GET,
+    FLAG_BADGE03_GET,
+    FLAG_BADGE04_GET,
+    FLAG_BADGE05_GET,
+    FLAG_BADGE06_GET,
+    FLAG_BADGE07_GET,
+    FLAG_BADGE08_GET,
+#if IS_FRLG
+    FLAG_BADGE09_GET,
+    FLAG_BADGE10_GET,
+    FLAG_BADGE11_GET,
+    FLAG_BADGE12_GET,
+    FLAG_BADGE13_GET,
+    FLAG_BADGE14_GET,
+    FLAG_BADGE15_GET,
+    FLAG_BADGE16_GET,
+    FLAG_BADGE17_GET,
+    FLAG_BADGE18_GET,
+#endif
+};
+
+// Also a special: how many badges the player has, out of all of them
+u16 GetBadgeCount(void)
+{
+    u32 i, count = 0;
+
+    for (i = 0; i < NUM_ALL_BADGES; i++)
+    {
+        if (FlagGet(gAllBadgeFlags[i]))
+            count++;
+    }
+    return count;
+}
+
 void InitEventData(void)
 {
     memset(gSaveBlock1Ptr->flags, 0, sizeof(gSaveBlock1Ptr->flags));

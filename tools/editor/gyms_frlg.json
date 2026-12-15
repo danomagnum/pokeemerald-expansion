@@ -97,6 +97,19 @@
         "TRAINER_COOLTRAINER_YUJI",
         "TRAINER_COOLTRAINER_WARREN"
       ]
+    },
+    {
+      "name": "Route 13 Gym",
+      "type": "Flying",
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_CORBIN",
+        "TRAINER_BIRD_KEEPER_JAY",
+        "TRAINER_BIRD_KEEPER_FINCH",
+        "TRAINER_BIRD_KEEPER_ROBIN",
+        "TRAINER_BIRD_KEEPER_GALE",
+        "TRAINER_BIRD_KEEPER_HAWKINS",
+        "TRAINER_LEADER_SKYE"
+      ]
     }
   ]
 }
