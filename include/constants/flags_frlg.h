@@ -1432,8 +1432,8 @@
 
 #define FLAG_DEFEATED_SILAS                                         (SYS_FLAGS + 0xC3) // Viridian Forest Gym leader beaten (was FLAG_0x8C3)
 #define FLAG_GOT_SILVER_POWDER_FROM_SILAS                           (SYS_FLAGS + 0xC4) // Viridian Forest Gym reward (was FLAG_0x8C4)
-#define FLAG_0x8C5                                                  (SYS_FLAGS + 0xC5)
-#define FLAG_0x8C6                                                  (SYS_FLAGS + 0xC6)
+#define FLAG_DEFEATED_SELENE                                        (SYS_FLAGS + 0xC5) // Lavender Town Gym (was FLAG_0x8C5)
+#define FLAG_GOT_TM30_FROM_SELENE                                   (SYS_FLAGS + 0xC6) // Lavender Town Gym (was FLAG_0x8C6)
 #define FLAG_0x8C7                                                  (SYS_FLAGS + 0xC7)
 #define FLAG_0x8C8                                                  (SYS_FLAGS + 0xC8)
 #define FLAG_0x8C9                                                  (SYS_FLAGS + 0xC9)

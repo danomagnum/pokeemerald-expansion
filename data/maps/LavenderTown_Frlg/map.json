@@ -3,7 +3,6 @@
   "name": "LavenderTown_Frlg",
   "layout": "LAYOUT_LAVENDER_TOWN",
   "music": "MUS_RG_LAVENDER",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_LAVENDER_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -117,11 +116,16 @@
       "elevation": 0,
       "dest_map": "MAP_LAVENDER_TOWN_MART",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN_GYM",
+      "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -154,6 +158,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "LavenderTown_EventScript_VolunteerHouseSign"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LavenderTown_EventScript_GymSign"
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

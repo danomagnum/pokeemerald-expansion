@@ -644,11 +644,20 @@
 #define TRAINER_BUG_CATCHER_BRODY                  636
 #define TRAINER_LEADER_SILAS                       637
 
+// Lavender Town Gym (Ghost)
+#define TRAINER_CHANNELER_MAVIS                    638
+#define TRAINER_CHANNELER_NELL                     639
+#define TRAINER_CHANNELER_OPAL                     640
+#define TRAINER_CHANNELER_IVY                      641
+#define TRAINER_CHANNELER_WREN                     642
+#define TRAINER_CHANNELER_ROSE                     643
+#define TRAINER_LEADER_SELENE                      644
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
-//       only space for 11 additional trainers before trainer flag space overflows.
+//       only space for 123 additional trainers (768 - 645) before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      638
+#define TRAINERS_COUNT_FRLG                      645
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

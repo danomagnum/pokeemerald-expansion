@@ -86,3 +86,11 @@ LavenderTown_Text_PokemonTowerSign::
 	.string "POKéMON TOWER\n"
 	.string "Becalm the Spirits of POKéMON$"
 
+LavenderTown_EventScript_GymSign::
+	msgbox LavenderTown_Text_GymSign, MSGBOX_SIGN
+	end
+
+LavenderTown_Text_GymSign::
+	.string "LAVENDER TOWN POKéMON GYM\n"
+	.string "LEADER: SELENE\l"
+	.string "The Haunting GHOST-type Medium!$"

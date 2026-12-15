@@ -134,6 +134,19 @@
         "TRAINER_BLACK_BELT_MIKE",
         "TRAINER_BLACK_BELT_KOICHI"
       ]
+    },
+    {
+      "name": "Lavender Town Gym",
+      "type": "Ghost",
+      "trainers": [
+        "TRAINER_CHANNELER_MAVIS",
+        "TRAINER_CHANNELER_NELL",
+        "TRAINER_CHANNELER_OPAL",
+        "TRAINER_CHANNELER_IVY",
+        "TRAINER_CHANNELER_WREN",
+        "TRAINER_CHANNELER_ROSE",
+        "TRAINER_LEADER_SELENE"
+      ]
     }
   ]
 }
