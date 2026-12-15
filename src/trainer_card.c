@@ -27,6 +27,9 @@
 #include "trainer_pokemon_sprites.h"
 #include "contest_util.h"
 #include "decompress.h"
+#include "sprite.h"
+#include "type_icons.h"
+#include "battle_main.h"
 #include "constants/songs.h"
 #include "constants/game_stat.h"
 #include "constants/battle_frontier.h"
@@ -60,6 +63,7 @@ struct TrainerCardData
     bool8 unused_F;
     bool8 hasTrades;
     u8 badgeCount[NUM_BADGES];
+    u8 typeBadgeSpriteIds[NUM_ALL_BADGES]; // FRLG: one type icon per gym badge
     u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][13];
     u8 textPlayersCard[70];
     u8 textHofTime[70];
@@ -108,6 +112,10 @@ static void CreateTrainerCardTrainerPic(void);
 static void DrawCardScreenBackground(u16 *);
 static void DrawCardFrontOrBack(u16 *);
 static void DrawStarsAndBadgesOnCard(void);
+static bool32 ShowsTypeBadges(void);
+static void CreateTypeBadgeIcons(void);
+static void SetTypeBadgeIconsVisible(bool32 visible);
+static void DestroyTypeBadgeIcons(void);
 static void PrintTimeOnCard(void);
 static void FlipTrainerCard(void);
 static bool8 IsCardFlipTaskActive(void);
@@ -410,6 +418,7 @@ static void Task_TrainerCard(u8 taskId)
         break;
     case 6:
         DrawStarsAndBadgesOnCard();
+        CreateTypeBadgeIcons();
         sData->mainState++;
         break;
     // Fade in
@@ -517,11 +526,15 @@ static void Task_TrainerCard(u8 taskId)
         break;
     case STATE_CLOSE_CARD:
         if (!UpdatePaletteFade())
+        {
+            DestroyTypeBadgeIcons();
             CloseTrainerCard(taskId);
+        }
         break;
     case STATE_WAIT_FLIP_TO_FRONT:
         if (IsCardFlipTaskActive() && Overworld_IsRecvQueueAtMax() != TRUE)
         {
+            SetTypeBadgeIconsVisible(TRUE);
             sData->mainState = STATE_HANDLE_INPUT_FRONT;
             PlaySE(SE_RG_CARD_OPEN);
         }
@@ -552,6 +565,17 @@ static bool8 LoadCardGfx(void)
                 DecompressDataWithHeaderWram(gHoennTrainerCardFront_Tilemap, sData->frontTilemap);
             else
                 DecompressDataWithHeaderWram(gKantoTrainerCardFront_Tilemap, sData->frontTilemap);
+            if (ShowsTypeBadges())
+            {
+                // Paint over the 8 numbered badge boxes with the plain strip
+                // tile; the 18 type badge icons are drawn there as sprites.
+                u32 x;
+                for (x = 2; x < 28; x++)
+                {
+                    sData->frontTilemap[16 * 30 + x] = 0x00E;
+                    sData->frontTilemap[17 * 30 + x] = 0x80E;
+                }
+            }
         }
         else
         {
@@ -1530,7 +1554,7 @@ static void DrawStarsAndBadgesOnCard(void)
     u8 palNum = 3;
 
     FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
-    if (!sData->isLink)
+    if (!sData->isLink && !ShowsTypeBadges())
     {
         x = 4;
         y = IS_FRLG ? 16 : 15;
@@ -1546,6 +1570,141 @@ static void DrawStarsAndBadgesOnCard(void)
         }
     }
     CopyBgTilemapBufferToVram(3);
+}
+
+// FRLG: all 18 gym badges, shown as the battle type icons in the badge strip.
+// Badges you have are in color; missing ones are greyed out.
+extern const struct CompressedSpriteSheet sSpriteSheet_TypeIcons1;
+extern const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2;
+extern const struct SpritePalette sTypeIconPal1;
+extern const struct SpritePalette sTypeIconPal2;
+extern const union AnimCmd *const sSpriteAnimTable_TypeIcons[];
+extern const struct OamData sOamData_TypeIcons;
+
+#define TAG_TYPE_BADGE_GREY_1 0x2730
+#define TAG_TYPE_BADGE_GREY_2 0x2731
+
+#define TYPE_BADGE_X     16 // center of the first icon
+#define TYPE_BADGE_PITCH 12
+#define TYPE_BADGE_Y     138
+
+// Shown in type chart order; the index is into gAllBadgeFlags
+static const struct { enum Type type; u8 badge; } sTypeBadges[NUM_ALL_BADGES] =
+{
+    { TYPE_NORMAL,    9 },
+    { TYPE_FIRE,      6 },
+    { TYPE_WATER,     1 },
+    { TYPE_GRASS,     3 },
+    { TYPE_ELECTRIC,  2 },
+    { TYPE_ICE,      14 },
+    { TYPE_FIGHTING, 10 },
+    { TYPE_POISON,    4 },
+    { TYPE_GROUND,    7 },
+    { TYPE_FLYING,    8 },
+    { TYPE_PSYCHIC,   5 },
+    { TYPE_BUG,      11 },
+    { TYPE_ROCK,      0 },
+    { TYPE_GHOST,    12 },
+    { TYPE_DRAGON,   15 },
+    { TYPE_DARK,     16 },
+    { TYPE_STEEL,    13 },
+    { TYPE_FAIRY,    17 },
+};
+
+static bool32 ShowsTypeBadges(void)
+{
+    return IS_FRLG && sData->cardType == CARD_TYPE_FRLG && !sData->isLink;
+}
+
+static void LoadGreyTypeBadgePalette(const u16 *src, u16 tag)
+{
+    u16 grey[16];
+    struct SpritePalette pal = {grey, tag};
+    u32 i;
+
+    for (i = 0; i < 16; i++)
+    {
+        u32 r = GET_R(src[i]), g = GET_G(src[i]), b = GET_B(src[i]);
+        u32 v = (r * 30 + g * 59 + b * 11) / 100;
+        v = 8 + v / 2; // washed out so it reads as "not yet"
+        grey[i] = RGB2(v, v, v);
+    }
+    grey[0] = src[0];
+    LoadSpritePalette(&pal);
+}
+
+static void CreateTypeBadgeIcons(void)
+{
+    u32 i;
+
+    memset(sData->typeBadgeSpriteIds, SPRITE_NONE, sizeof(sData->typeBadgeSpriteIds));
+    if (!ShowsTypeBadges())
+        return;
+
+    LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons1);
+    LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons2);
+    LoadSpritePalette(&sTypeIconPal1);
+    LoadSpritePalette(&sTypeIconPal2);
+    LoadGreyTypeBadgePalette(sTypeIconPal1.data, TAG_TYPE_BADGE_GREY_1);
+    LoadGreyTypeBadgePalette(sTypeIconPal2.data, TAG_TYPE_BADGE_GREY_2);
+
+    for (i = 0; i < NUM_ALL_BADGES; i++)
+    {
+        enum Type type = sTypeBadges[i].type;
+        bool32 second = gTypesInfo[type].useSecondTypeIconPalette;
+        bool32 have = FlagGet(gAllBadgeFlags[sTypeBadges[i].badge]);
+        struct SpriteTemplate template =
+        {
+            .tileTag = second ? TYPE_ICON_TAG_2 : TYPE_ICON_TAG,
+            .paletteTag = have ? (second ? TYPE_ICON_TAG_2 : TYPE_ICON_TAG)
+                               : (second ? TAG_TYPE_BADGE_GREY_2 : TAG_TYPE_BADGE_GREY_1),
+            .oam = &sOamData_TypeIcons,
+            .anims = sSpriteAnimTable_TypeIcons,
+            .images = NULL,
+            .affineAnims = gDummySpriteAffineAnimTable,
+            .callback = SpriteCallbackDummy,
+        };
+        u32 spriteId = CreateSprite(&template, TYPE_BADGE_X + i * TYPE_BADGE_PITCH, TYPE_BADGE_Y, 0);
+
+        if (spriteId == MAX_SPRITES)
+            continue;
+        StartSpriteAnim(&gSprites[spriteId], type);
+        gSprites[spriteId].oam.priority = 0;
+        sData->typeBadgeSpriteIds[i] = spriteId;
+    }
+}
+
+static void SetTypeBadgeIconsVisible(bool32 visible)
+{
+    u32 i;
+
+    if (!ShowsTypeBadges())
+        return;
+    for (i = 0; i < NUM_ALL_BADGES; i++)
+    {
+        if (sData->typeBadgeSpriteIds[i] != SPRITE_NONE)
+            gSprites[sData->typeBadgeSpriteIds[i]].invisible = !visible;
+    }
+}
+
+static void DestroyTypeBadgeIcons(void)
+{
+    u32 i;
+
+    if (!ShowsTypeBadges())
+        return;
+    for (i = 0; i < NUM_ALL_BADGES; i++)
+    {
+        if (sData->typeBadgeSpriteIds[i] != SPRITE_NONE)
+            DestroySprite(&gSprites[sData->typeBadgeSpriteIds[i]]);
+        sData->typeBadgeSpriteIds[i] = SPRITE_NONE;
+    }
+    FreeSpriteTilesByTag(TYPE_ICON_TAG);
+    FreeSpriteTilesByTag(TYPE_ICON_TAG_2);
+    FreeSpritePaletteByTag(TYPE_ICON_TAG);
+    FreeSpritePaletteByTag(TYPE_ICON_TAG_2);
+    FreeSpritePaletteByTag(TAG_TYPE_BADGE_GREY_1);
+    FreeSpritePaletteByTag(TAG_TYPE_BADGE_GREY_2);
 }
 
 static void DrawCardBackStats(void)
@@ -1612,6 +1771,7 @@ u8 GetTrainerCardStars(u8 cardId)
 
 static void FlipTrainerCard(void)
 {
+    SetTypeBadgeIconsVisible(FALSE); // sprites can't follow the flip; shown again once back on the front
     u8 taskId = CreateTask(Task_DoCardFlipTask, 0);
     Task_DoCardFlipTask(taskId);
     SetHBlankCallback(HblankCb_TrainerCard);

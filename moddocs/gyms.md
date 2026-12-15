@@ -34,3 +34,7 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 - **Safari Zone gym:** your Safari steps are paused inside the gym (`SafariZoneTakeStep` in `src/safari_zone.c`) and start again when you leave.
 - **Editor:** gym trainers are grouped by gym in `tools/editor/gyms_frlg.json`.
 - **Badge requirements removed:** the Viridian Gym is open from the start, and every Pokémon obeys regardless of badges.
+
+## Trainer card
+
+The badge strip on the front of the trainer card shows all 18 badges as the battle type icons, in type chart order (Normal, Fire, Water, Grass, Electric, Ice, Fighting, Poison, Ground, Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy). Badges you have are in color; missing ones are grey. The code is in `src/trainer_card.c` (`sTypeBadges`, `CreateTypeBadgeIcons`).
