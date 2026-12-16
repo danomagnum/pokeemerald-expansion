@@ -423,6 +423,14 @@ ViridianForest_EventScript_ItemPokeBall3::
 	finditem ITEM_POKE_BALL
 	end
 
+ViridianForest_EventScript_ItemPokeBall4::
+	finditem ITEM_POKE_BALL
+	end
+
+ViridianForest_EventScript_ItemPokeBall5::
+	finditem ITEM_POKE_BALL
+	end
+
 MtMoon_B2F_EventScript_ItemRevive::
 	finditem ITEM_REVIVE
 	end
