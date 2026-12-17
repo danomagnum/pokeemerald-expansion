@@ -46,7 +46,14 @@ const App = (() => {
     titleCase(s) { return s.toLowerCase().split('_').filter(Boolean).map(w => /^b?\d+f$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).join(' '); },
     speciesLabel(id) { return id ? App.titleCase(id.replace(/^SPECIES_/, '')) : ''; },
     mapName(id) { return App.mapLabels[id] || App.titleCase(id.replace(/^MAP_/, '')); },
-    parseSpecies(text) { return App.speciesByLabel[String(text).trim().toLowerCase()] || ''; },
+    parseSpecies(text) { return App.speciesByLabel[String(text).trim().toLowerCase().replace(/\s+/g, ' ')] || ''; },
+    // 'SPECIES_RATTATA_ALOLA' -> 'Alolan Rattata', the way the games name regional forms; '' if not one
+    regionalName(id) {
+      const m = /^SPECIES_(\w+?)_(ALOLA|GALAR|HISUI|PALDEA)(_\w+)?$/.exec(id);
+      if (!m) return '';
+      const adj = { ALOLA: 'Alolan', GALAR: 'Galarian', HISUI: 'Hisuian', PALDEA: 'Paldean' }[m[2]];
+      return [adj, App.titleCase(m[1]), m[3] ? App.titleCase(m[3].slice(1)) : ''].filter(Boolean).join(' ');
+    },
     typesHtml(id) {
       const sp = App.speciesById[id];
       if (!sp || !sp.types.length) return '';
@@ -98,8 +105,13 @@ const App = (() => {
   function renderSpeciesList() {
     const all = $('showAllSpecies').checked;
     // Some browsers (e.g. Firefox) show only the option's text, so the name must be in it too.
+    // The regional name ('Alolan Rattata') is in the text too, so typing either finds it.
     $('speciesList').innerHTML = App.common.species.filter(s => all || s.vanilla)
-      .map(s => `<option value="${App.esc(App.speciesLabel(s.id))}">${App.esc(App.speciesLabel(s.id) + (s.types.length ? ' (' + s.types.join(' / ') + ')' : ''))}</option>`).join('');
+      .map(s => {
+        const label = App.speciesLabel(s.id), alt = App.regionalName(s.id);
+        const text = label + (alt ? ' / ' + alt : '') + (s.types.length ? ' (' + s.types.join(' / ') + ')' : '');
+        return `<option value="${App.esc(label)}">${App.esc(text)}</option>`;
+      }).join('');
   }
 
   function loadAsset(tag, attrs) {
@@ -132,9 +144,19 @@ const App = (() => {
     const [mods, common] = await Promise.all([App.api(null, 'modules'), App.api(null, 'common')]);
     modules = mods.body; App.common = common.body;
     for (const m of App.common.maps) App.mapLabels[m.id] = m.label;
-    for (const s of App.common.species) { App.speciesById[s.id] = s; App.speciesByLabel[App.speciesLabel(s.id).toLowerCase()] = s.id; }
+    for (const s of App.common.species) {
+      App.speciesById[s.id] = s;
+      App.speciesByLabel[App.speciesLabel(s.id).toLowerCase()] = s.id;
+      const alt = App.regionalName(s.id);
+      if (alt && !App.speciesByLabel[alt.toLowerCase()]) App.speciesByLabel[alt.toLowerCase()] = s.id;
+    }
+    // Show every species and form unless the user has turned it off; remembered between visits.
+    $('showAllSpecies').checked = localStorage.getItem('editor.showAllSpecies') !== '0';
     renderSpeciesList();
-    $('showAllSpecies').addEventListener('change', renderSpeciesList);
+    $('showAllSpecies').addEventListener('change', () => {
+      localStorage.setItem('editor.showAllSpecies', $('showAllSpecies').checked ? '1' : '0');
+      renderSpeciesList();
+    });
 
     $('tabs').innerHTML = modules.map(m => `<a href="#${m.id}" data-id="${m.id}">${App.esc(m.title)}<span class="dirtyDot"></span></a>`).join('');
     $('modules').innerHTML = modules.map(m => `<section class="module" data-module="${m.id}"></section>`).join('');

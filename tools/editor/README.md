@@ -67,10 +67,20 @@ The encounter rate is how often a step triggers a battle (vanilla routes use
 
 ### Notes
 
+- The editor works on FireRed only: LeafGreen tables stay in the file untouched.
+  To edit LeafGreen too, set `VERSIONS = ['FireRed', 'LeafGreen']` in
+  `modules/wild/__init__.py`.
+- Porymap names a new map's tables `_Frlg` (used by both games). The editor shows
+  them and saves them back as `_FireRed`. (With LeafGreen on, it lists them under
+  both games, tagged FR+LG, and keeps them `_Frlg` while both games match.)
+- Each map needs one base label per game: a night table must share its day
+  table's label (`sRoute1_FireRed` and `sRoute1_FireRed_Night`). A second label for
+  the same map makes a second header that the game never reaches.
 - Six Island Altering Cave has 9 tables, one per value of
   `VAR_ALTERING_CAVE_WILD_SET`. Keep them together.
-- The species list hides Pokémon past Gen 3 and alternate forms unless you
-  tick "Show species beyond Gen 3 and forms".
+- The species list shows every Pokémon and form. Untick "Show species beyond
+  Gen 3 and forms" to limit it to the original 386 (the editor remembers it).
+  Regional forms can be typed either way: "Rattata Alola" or "Alolan Rattata".
 - Types come from `src/data/pokemon/species_info`, with the expansion's
   updated types (Clefairy is Fairy). A few form-only species have no type the
   editor can read and show "type unknown".

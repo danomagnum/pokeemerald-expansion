@@ -118,7 +118,7 @@ function renderList() {
     }
     const kinds = meta.encounterTypes.filter(k => entry[D] && entry[D][k]).map(k => KIND_TAG[k]);
     const timed = meta.times.some(t => t !== D && entry[t] && Object.keys(entry[t]).length);
-    return `<div class="mapItem${i === selected ? ' sel' : ''}" data-i="${i}"><span class="name">${esc(name)}${match ? `<span class="match">${esc(match)}</span>` : ''}</span><span class="tags">${kinds.join(' · ')}${timed ? ' · ☾' : ''}</span></div>`;
+    return `<div class="mapItem${i === selected ? ' sel' : ''}" data-i="${i}"><span class="name">${esc(name)}${match ? `<span class="match">${esc(match)}</span>` : ''}</span><span class="tags">${kinds.join(' · ')}${timed ? ' · ☾' : ''}${entry.shared ? ' · FR+LG' : ''}</span></div>`;
   }).join('');
   list.innerHTML = items || '<div class="mapItem" style="color:var(--muted)">No matches</div>';
 }
@@ -136,6 +136,7 @@ function renderContent() {
   if (!entry) { el.innerHTML = '<p>No maps.</p>'; return; }
   let html = saveErrors.length ? App.errorsHtml(saveErrors) : '';
   html += `<div class="titleRow"><h2>${esc(mapLabel(selected))}</h2><span class="sub">${esc(entry.map)}</span><span class="spacer" style="flex:1"></span><button class="danger" data-act="removeMap">Remove all encounters here</button></div>`;
+  if (entry.shared) html += `<p class="note">One table for both FireRed and LeafGreen (${esc(entry.label)}_Frlg, as Porymap makes it). Change it in only one game and it is saved as two separate tables.</p>`;
   if (entry.map === 'MAP_SIX_ISLAND_ALTERING_CAVE') html += '<p class="note">Altering Cave picks one of its sets from VAR_ALTERING_CAVE_WILD_SET.</p>';
   html += '<div class="tabs">' + meta.times.map(t => {
     const has = t !== D && entry[t] && Object.keys(entry[t]).length;
@@ -152,14 +153,17 @@ function renderCard(entry, kind) {
   const own = entry[time] && entry[time][kind];
   const fallback = time !== D && !own && entry[D] && entry[D][kind];
   let html = `<div class="card"><div class="cardHead"><h3>${KIND_LABEL[kind]}</h3>`;
+  const twin = twinInfo(entry, time, kind);
+  const copyBtn = twin && JSON.stringify(twin.info) !== JSON.stringify(own || null)
+    ? `<button data-act="copyTwin" data-kind="${kind}" title="Replace this table with ${twin.other}'s">Copy from ${twin.other}</button>` : '';
   if (!own) {
-    html += '</div><div class="empty">';
+    html += '</div><div class="empty">' + copyBtn;
     if (fallback) html += `<span>Uses the Default table (${summaryText(entry[D][kind], kind)}).</span><button data-act="override" data-kind="${kind}">Make a ${time} version</button>`;
     else html += `<span>No ${KIND_LABEL[kind].toLowerCase()} encounters${time !== D ? ' at any time' : ''}.</span><button data-act="add" data-kind="${kind}">Add ${KIND_LABEL[kind].toLowerCase()} encounters</button>`;
     return html + '</div></div>';
   }
   html += `<label>Encounter rate <input class="num" type="number" min="0" max="255" value="${own.rate}" data-act="rate" data-kind="${kind}" data-key="rate|${kind}"></label><span class="rateHelp">${RATE_HELP[kind]}</span><span class="spacer"></span>`;
-  html += `<button class="danger" data-act="removeKind" data-kind="${kind}">${time === D ? 'Remove' : 'Back to Default table'}</button></div>`;
+  html += copyBtn + `<button class="danger" data-act="removeKind" data-kind="${kind}">${time === D ? 'Remove' : 'Back to Default table'}</button></div>`;
   for (const g of groupsFor(kind)) html += renderGroup(own, kind, g);
   return html + '</div>';
 }
@@ -261,6 +265,12 @@ function onClick(e) {
     entry[time][kind] = act === 'override' ? JSON.parse(JSON.stringify(entry[D][kind])) : emptyInfo(kind);
     if (act === 'add') for (const g of groupsFor(kind)) percentRows[groupKey(kind, g)] = [{ species: '', target: 100, min: 5, max: 5 }];
     markDirty();
+  } else if (act === 'copyTwin') {
+    const twin = twinInfo(entry, time, kind);
+    if (!twin) return;
+    entry[time] = entry[time] || {};
+    entry[time][kind] = JSON.parse(JSON.stringify(twin.info));
+    clearRows(); markDirty();
   } else if (act === 'removeKind') {
     if (time === D && !confirm(`Remove all ${KIND_LABEL[kind].toLowerCase()} encounters on this map?`)) return;
     delete entry[time][kind];
@@ -305,8 +315,22 @@ function cleaned() {
   return out;
 }
 
+// The same map's table in the other game, or null.
+function twinInfo(entry, t, kind) {
+  const other = meta.versions.find(v => v !== version);
+  const twin = other && all[other].maps.find(m => m.map === entry.map && m.label === entry.label)
+    || other && all[other].maps.find(m => m.map === entry.map);
+  return twin && twin[t] && twin[t][kind] ? { other, info: twin[t][kind] } : null;
+}
+
 function setVersion(v) {
-  version = v; data = all[v]; selected = 0; time = D; clearRows(); ovPinned = null;
+  // Stay on the same map (and time tab) when switching games, if the other game has it.
+  const cur = data && data.maps[selected];
+  version = v; data = all[v]; clearRows(); ovPinned = null;
+  const same = cur ? data.maps.findIndex(m => m.map === cur.map && m.label === cur.label) : -1;
+  const sameMap = cur ? data.maps.findIndex(m => m.map === cur.map) : -1;
+  selected = same >= 0 ? same : sameMap >= 0 ? sameMap : 0;
+  if (selected !== same && selected !== sameMap) time = D;
   renderAddSelect();
   if (root.classList.contains('overviewMode')) renderOverview(); else render();
 }

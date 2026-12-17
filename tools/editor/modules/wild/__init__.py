@@ -21,7 +21,10 @@ DATA_FILE = os.path.join(ROOT, 'src', 'data', 'wild_encounters.json')
 RTC_H = os.path.join(ROOT, 'include', 'constants', 'rtc.h')
 OVERWORLD_H = os.path.join(ROOT, 'include', 'config', 'overworld.h')
 
-VERSIONS = ['FireRed', 'LeafGreen']
+ALL_VERSIONS = ['FireRed', 'LeafGreen']
+# The games the editor shows and saves. Tables of the others stay in the file untouched.
+# Use ['FireRed', 'LeafGreen'] to edit LeafGreen too.
+VERSIONS = ['FireRed']
 # Editor names for the JSON's encounter fields.
 KINDS = [('land', 'land_mons'), ('water', 'water_mons'), ('rock_smash', 'rock_smash_mons'), ('fishing', 'fishing_mons')]
 KIND_FIELD = dict(KINDS)
@@ -70,9 +73,15 @@ def _slot_info(doc):
     return rates, rods
 
 
+SHARED = 'Frlg'   # '_Frlg' tables are built into both FireRed and LeafGreen (Porymap makes these)
+
+
 def split_label(label, times):
-    """'sRoute1_Night_FireRed' -> ('sRoute1', 'Night', 'FireRed'); version None for Emerald tables."""
-    version = next((v for v in VERSIONS if v in label), None)
+    """'sRoute1_Night_FireRed' -> ('sRoute1', 'Night', 'FireRed'); 'gMtMoon_Summit_Frlg_Night' ->
+    ('gMtMoon_Summit', 'Night', 'Frlg'); version None for Emerald tables."""
+    version = next((v for v in ALL_VERSIONS if v in label), None)
+    if version is None and '_' + SHARED in label:
+        version = SHARED
     rest = label.replace('_' + version, '').replace(version, '') if version else label
     time = None
     for t in times:
@@ -106,7 +115,9 @@ def meta():
 def load():
     """{'FireRed': {'maps': [entry]}, 'LeafGreen': {...}} where an entry is
     {'map', 'label', <time>: {<kind>: {'rate', 'slots': [{'species', 'min', 'max'}]}}}.
-    One entry per base label, in file order; 'label' is the base label without time or version."""
+    One entry per base label, in file order; 'label' is the base label without time or version.
+    A '_Frlg' table is listed under both versions with 'shared': True; save() writes it back as one
+    '_Frlg' table while both versions still match, and as separate FireRed / LeafGreen ones if not."""
     doc = load_json(DATA_FILE)
     times = times_of_day()
     default = overworld_config()['fallback']
@@ -115,22 +126,25 @@ def load():
     index = {}
     for enc in _map_group(doc)['encounters']:
         base, time, version = split_label(enc['base_label'], times)
-        if not version:
+        if not version or (version != SHARED and version not in VERSIONS):
             continue
-        key = (version, base)
-        if key not in index:
-            index[key] = {'map': enc['map'], 'label': base}
-            out[version]['maps'].append(index[key])
-        entry = index[key]
-        tables = entry.setdefault((time or default).lower(), {})
-        for kind, field in KINDS:
-            if field in enc:
-                tables[kind] = {
-                    'rate': enc[field]['encounter_rate'],
-                    'slots': [{'species': alias.get(m['species'], m['species']),
-                               'min': m.get('min_level', 2), 'max': m.get('max_level', 100)}
-                              for m in enc[field]['mons']],
-                }
+        for v in (VERSIONS if version == SHARED else [version]):
+            key = (v, base)
+            if key not in index:
+                index[key] = {'map': enc['map'], 'label': base}
+                if version == SHARED and len(VERSIONS) > 1:  # with one game, saved under its name
+                    index[key]['shared'] = True
+                out[v]['maps'].append(index[key])
+            entry = index[key]
+            tables = entry.setdefault((time or default).lower(), {})
+            for kind, field in KINDS:
+                if field in enc:
+                    tables[kind] = {
+                        'rate': enc[field]['encounter_rate'],
+                        'slots': [{'species': alias.get(m['species'], m['species']),
+                                   'min': m.get('min_level', 2), 'max': m.get('max_level', 100)}
+                                  for m in enc[field]['mons']],
+                    }
     return out
 
 
@@ -169,7 +183,10 @@ def validate(data):
                         errors.append('%s: encounter rate must be 0-255' % where)
                     for i, s in enumerate(slots):
                         if s.get('species') not in species_ids:
-                            errors.append('%s slot %d: pick a species' % (where, i + 1))
+                            errors.append('%s slot %d: pick a species (FireRed and LeafGreen have separate tables here: '
+                                          'switch Game to %s, or use "Copy from")' % (where, i + 1, version)
+                                          if not entry.get('shared') and len(VERSIONS) > 1 else
+                                          '%s slot %d: pick a species' % (where, i + 1))
                         lo, hi = s.get('min'), s.get('max')
                         if not (isinstance(lo, int) and isinstance(hi, int) and 1 <= lo <= hi <= 100):
                             errors.append('%s slot %d: levels must be 1-100 with min <= max' % (where, i + 1))
@@ -177,7 +194,11 @@ def validate(data):
 
 
 def _encounter(entry, time, version, default):
-    label = entry['label'] + ('' if time == default.lower() else '_' + time.title()) + '_' + version
+    suffix = '' if time == default.lower() else '_' + time.title()
+    if version == SHARED:
+        label = entry['label'] + '_' + SHARED + suffix     # Porymap's order: gX_Frlg_Night
+    else:
+        label = entry['label'] + suffix + '_' + version
     enc = {'map': entry['map'], 'base_label': label}
     for kind, field in KINDS:
         info = (entry.get(time) or {}).get(kind)
@@ -214,15 +235,36 @@ def save(data, path=DATA_FILE):
     default = overworld_config()['fallback']
     group = _map_group(doc)
     old = {e['base_label']: e for e in group['encounters']}
+    # Keep each table's existing spelling (sRoute1_FireRed_Night and sRoute1_Night_FireRed are the same table).
+    old_by_parts = {}
+    for lab in old:
+        b, t, v = split_label(lab, times)
+        old_by_parts.setdefault((b, (t or default).lower(), v), lab)
+
+    ordered = [default.lower()] + [t.lower() for t in times if t != default]
+
+    def tables_of(entry):
+        return {t: entry[t] for t in ordered if entry.get(t)}
+
+    # A shared table stays shared while FireRed and LeafGreen still have it the same.
+    first, second = (VERSIONS + [None])[:2]
+    other = {e['label']: e for e in data[second]['maps'] if e.get('shared')} if second else {}
+    shared = set()
+    for e in data[first]['maps'] if second else []:
+        twin = other.get(e['label'])
+        if e.get('shared') and twin is not None and e['map'] == twin['map'] and tables_of(e) == tables_of(twin):
+            shared.add(e['label'])
 
     new_by_version = {}
-    for version in VERSIONS:
+    for version in VERSIONS + [SHARED]:
         encs = []
-        for entry in data[version]['maps']:
-            ordered = [default.lower()] + [t.lower() for t in times if t != default]
+        source = [e for e in data[first]['maps'] if e['label'] in shared and e.get('shared')] if version == SHARED \
+            else [e for e in data[version]['maps'] if not (e.get('shared') and e['label'] in shared)]
+        for entry in source:
             for time in ordered:
                 if entry.get(time):
                     enc = _encounter(entry, time, version, default)
+                    enc['base_label'] = old_by_parts.get((entry['label'], time, version), enc['base_label'])
                     prev = old.get(enc['base_label'])
                     encs.append(prev if prev is not None and _same_table(prev, enc) else enc)
         new_by_version[version] = encs
@@ -239,17 +281,21 @@ def save(data, path=DATA_FILE):
     out, last_index = [], {}
     for enc in group['encounters']:
         _, _, version = split_label(enc['base_label'], times)
-        if not version:
+        if not version or (version != SHARED and version not in VERSIONS):
             out.append(enc)
             continue
-        if enc['base_label'] in new_labels[version]:
+        kept = enc['base_label'] in new_labels[version]
+        if kept:
             out.append(new_labels[version][enc['base_label']])
+        if kept or version == SHARED:
+            # New tables of this map go here; so do the per-version tables of a shared one that split.
             base = base_of(enc['base_label'])
-            extra = [e for e in pending[version] if base_of(e['base_label']) == base]
-            out.extend(extra)
-            pending[version] = [e for e in pending[version] if e not in extra]
+            for v in ([version] if version != SHARED else [SHARED] + VERSIONS):
+                extra = [e for e in pending[v] if base_of(e['base_label']) == base]
+                out.extend(extra)
+                pending[v] = [e for e in pending[v] if e not in extra]
         last_index[version] = len(out)
-    for version in sorted(VERSIONS, key=lambda v: -last_index.get(v, len(out))):  # back to front
+    for version in sorted(VERSIONS + [SHARED], key=lambda v: -last_index.get(v, len(out))):  # back to front
         at = last_index.get(version, len(out))
         out[at:at] = pending[version]
     group['encounters'] = out
