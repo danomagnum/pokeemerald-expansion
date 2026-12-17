@@ -78,3 +78,7 @@ The party checks are `GetPartyCutterSlot`, `GetPartySurferSlot` and `GetPartyStr
 - **Instant text:** Options → Text Speed has an INSTANT setting. Setting `FLAG_INSTANT_TEXT` forces instant text regardless of the menu.
 - **Trainers only battle when talked to:** while `FLAG_NO_TRAINER_SEE` is set (`OW_FLAG_NO_TRAINER_SEE`), trainers don't spot you. It's off by default. Toggle it from the debug menu (Flags → Toggle Trainer See OFF) or with `setflag`/`clearflag`.
 - **No collision:** while `FLAG_NO_COLLISION` is set (or toggled from the debug menu), you can walk through walls.
+
+## Night encounters
+
+Every Kanto route with grass (except Route 21, which is all Tangela) and the Sevii outdoor routes have a `_Night` land table in `src/data/wild_encounters.json`, for both FireRed and LeafGreen. Levels match the day table; only species change: Pidgey→Hoothoot, Pidgeotto→Noctowl, Spearow→Murkrow, Fearow→Noctowl (Honchkrow at 36+), Caterpie/Metapod→Spinarak, Weedle/Kakuna→Venonat, Mankey→Zubat, Primeape→Golbat, Jigglypuff→Clefairy, Growlithe/Vulpix→Houndour, Doduo→Houndour (Houndoom at 24+), Sentret→Hoothoot, and Voltorb→Gastly on Route 10. Surf, fishing and Rock Smash fall back to the day tables.

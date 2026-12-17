@@ -1460,15 +1460,66 @@ u32 GetTrainerBattleCount(u16 trainerId)
     return HasTrainerBeenFought(trainerId) ? 1 : 0;
 }
 
-// Levels added to this trainer's Pokémon for the player's past wins over them:
-// 1 level per OW_TRAINER_WINS_PER_LEVEL wins
+#if IS_FRLG
+#include "data/gym_trainers_frlg.h"
+
+static bool32 IsGymTrainer(u16 trainerId)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sGymTrainers); i++)
+    {
+        if (sGymTrainers[i] == trainerId)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Elite Four and Champion, first run and rematch teams
+static bool32 IsLeagueTrainer(u16 trainerId)
+{
+    switch (trainerId)
+    {
+    case TRAINER_ELITE_FOUR_LORELEI:
+    case TRAINER_ELITE_FOUR_BRUNO:
+    case TRAINER_ELITE_FOUR_AGATHA:
+    case TRAINER_ELITE_FOUR_LANCE:
+    case TRAINER_CHAMPION_FIRST_SQUIRTLE:
+    case TRAINER_CHAMPION_FIRST_BULBASAUR:
+    case TRAINER_CHAMPION_FIRST_CHARMANDER:
+    case TRAINER_ELITE_FOUR_LORELEI_2:
+    case TRAINER_ELITE_FOUR_BRUNO_2:
+    case TRAINER_ELITE_FOUR_AGATHA_2:
+    case TRAINER_ELITE_FOUR_LANCE_2:
+    case TRAINER_CHAMPION_REMATCH_SQUIRTLE:
+    case TRAINER_CHAMPION_REMATCH_BULBASAUR:
+    case TRAINER_CHAMPION_REMATCH_CHARMANDER:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+#endif
+
+// Levels added to this trainer's Pokémon:
+// - 1 level per OW_TRAINER_WINS_PER_LEVEL wins over them
+// - FRLG: gym leaders and gym trainers get OW_GYM_LEVELS_PER_LEAGUE_WIN more
+//   for every time the player has entered the Hall of Fame, and the Elite
+//   Four and Champion get OW_LEAGUE_LEVELS_PER_LEAGUE_WIN more
 u32 GetTrainerLevelBonus(u16 trainerId)
 {
+    u32 bonus = 0;
 #if OW_TRAINER_BATTLE_COUNT && OW_TRAINER_WINS_PER_LEVEL > 0
-    return min(GetTrainerBattleCount(trainerId) / OW_TRAINER_WINS_PER_LEVEL, MAX_LEVEL);
-#else
-    return 0;
+    bonus += GetTrainerBattleCount(trainerId) / OW_TRAINER_WINS_PER_LEVEL;
 #endif
+#if IS_FRLG && OW_GYM_LEVELS_PER_LEAGUE_WIN > 0
+    if (IsGymTrainer(trainerId))
+        bonus += GetGameStat(GAME_STAT_ENTERED_HOF) * OW_GYM_LEVELS_PER_LEAGUE_WIN;
+#endif
+#if IS_FRLG && OW_LEAGUE_LEVELS_PER_LEAGUE_WIN > 0
+    if (IsLeagueTrainer(trainerId))
+        bonus += GetGameStat(GAME_STAT_ENTERED_HOF) * OW_LEAGUE_LEVELS_PER_LEAGUE_WIN;
+#endif
+    return min(bonus, MAX_LEVEL);
 }
 
 // gettrainerbattlecount: trainer in VAR_0x8004, count returned in VAR_RESULT

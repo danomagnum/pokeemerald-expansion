@@ -274,6 +274,8 @@ def main(spec):
     d = load(ep)
     d['gyms'].append({"name": f"{g['place']} Gym", "type": T.title(), "trainers": ids})
     save(ep, d)
+    import gen_gym_trainers
+    gen_gym_trainers.main()  # src/data/gym_trainers_frlg.h (post-League gym level boost)
     print("ok", P, ids)
 
 

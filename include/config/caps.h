@@ -9,13 +9,20 @@
 #define LEVEL_CAP_NONE                  0 // No level cap, only applicable if B_EXP_CAP_TYPE is EXP_CAP_NONE
 #define LEVEL_CAP_FLAG_LIST             1 // Level cap is chosen according to the first unset flag in `sLevelCapFlagMap`
 #define LEVEL_CAP_VARIABLE              2 // Level cap is chosen according to the contents of the event variable specified by B_LEVEL_CAP_VARIABLE
+#define LEVEL_CAP_UNTIL_LEAGUE          3 // Level cap is B_LEVEL_CAP_CONSTANT until the player has entered the Hall of Fame (FLAG_SYS_GAME_CLEAR), then none
 
 // Level Cap Configs
+#if defined(FIRERED) || defined(LEAFGREEN)
+#define B_EXP_CAP_TYPE                  EXP_CAP_HARD           // FRLG: no EXP at or above the cap
+#define B_LEVEL_CAP_TYPE                LEVEL_CAP_UNTIL_LEAGUE // FRLG: cap of B_LEVEL_CAP_CONSTANT until the League is beaten
+#else
 #define B_EXP_CAP_TYPE                  EXP_CAP_NONE   // [EXP_CAP_NONE, EXP_CAP_HARD, EXP_CAP_SOFT] choose the type of level cap to apply
-#define B_LEVEL_CAP_TYPE                LEVEL_CAP_NONE // [LEVEL_CAP_NONE, LEVEL_CAP_FLAG_LIST, LEVEL_CAP_VARIABLE] choose the method to derive the level cap
+#define B_LEVEL_CAP_TYPE                LEVEL_CAP_NONE // [LEVEL_CAP_NONE, LEVEL_CAP_FLAG_LIST, LEVEL_CAP_VARIABLE, LEVEL_CAP_UNTIL_LEAGUE] choose the method to derive the level cap
+#endif
+#define B_LEVEL_CAP_CONSTANT            50 // the cap for LEVEL_CAP_UNTIL_LEAGUE
 #define B_LEVEL_CAP_VARIABLE            0 // event variable used to derive level cap if B_LEVEL_CAP_TYPE is set to LEVEL_CAP_VARIABLE
 
-#define B_RARE_CANDY_CAP                FALSE // If set to true, Rare Candies can't be used to go over the level cap
+#define B_RARE_CANDY_CAP                (B_LEVEL_CAP_TYPE != LEVEL_CAP_NONE) // If set to true, Rare Candies can't be used to go over the level cap
 #define B_LEVEL_CAP_EXP_UP              FALSE // If set to true, mons under level cap will receive more experience
 
 // EV Cap Constants

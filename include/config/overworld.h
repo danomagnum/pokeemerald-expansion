@@ -183,6 +183,13 @@
 
 // Trainer battle count and repeat battles
 #define OW_TRAINER_BATTLE_COUNT     TRUE // Saves how many times the player has beaten each trainer (1 byte per trainer in SaveBlock3, capped at 255). Read it in scripts with gettrainerbattlecount.
+#if defined(FIRERED) || defined(LEAFGREEN)
+#define OW_GYM_LEVELS_PER_LEAGUE_WIN 5   // Gym leaders and gym trainers (src/data/gym_trainers_frlg.h) gain this many levels for each Hall of Fame entry. 0 turns it off.
+#define OW_LEAGUE_LEVELS_PER_LEAGUE_WIN 5 // The Elite Four and Champion (IsLeagueTrainer in src/battle_setup.c) gain this many levels for each Hall of Fame entry. 0 turns it off.
+#else
+#define OW_GYM_LEVELS_PER_LEAGUE_WIN 0
+#define OW_LEAGUE_LEVELS_PER_LEAGUE_WIN 0
+#endif
 #define OW_TRAINER_WINS_PER_LEVEL   4    // Every this many wins over a trainer raises their Pokémon 1 level in later battles (max level 100). Prize money follows the raised level. 0 turns it off. Needs OW_TRAINER_BATTLE_COUNT.
 #define OW_REPEAT_TRAINER_BATTLES   TRUE // Talking to a trainer you already beat starts another battle with them. Their first-win script (badges, rewards) does not run again; the script continues after the trainerbattle line instead.
 

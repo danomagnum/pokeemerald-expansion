@@ -34,6 +34,11 @@ u32 GetCurrentLevelCap(void)
     {
         return VarGet(B_LEVEL_CAP_VARIABLE);
     }
+    else if (B_LEVEL_CAP_TYPE == LEVEL_CAP_UNTIL_LEAGUE)
+    {
+        if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+            return B_LEVEL_CAP_CONSTANT;
+    }
 
     return MAX_LEVEL;
 }

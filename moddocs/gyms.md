@@ -38,3 +38,11 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 ## Trainer card
 
 The badge strip on the front of the trainer card shows all 18 badges as the battle type icons, in type chart order (Normal, Fire, Water, Grass, Electric, Ice, Fighting, Poison, Ground, Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy). Badges you have are in color; missing ones are grey. The code is in `src/trainer_card.c` (`sTypeBadges`, `CreateTypeBadgeIcons`).
+
+## Level cap and post-League gym levels
+
+- **Level cap:** until you enter the Hall of Fame, your Pokémon can't go past level `B_LEVEL_CAP_CONSTANT` (50). At the cap they get no EXP, and Rare Candies and the Day Care won't take them past it. After your first Hall of Fame entry (`FLAG_SYS_GAME_CLEAR`) the cap is gone. Settings are in `include/config/caps.h` (`B_LEVEL_CAP_TYPE` is `LEVEL_CAP_UNTIL_LEAGUE`, `B_EXP_CAP_TYPE` is `EXP_CAP_HARD`); the rule is in `GetCurrentLevelCap` in `src/caps.c`.
+- **Gym levels after the League:** every gym leader and gym trainer gets `OW_GYM_LEVELS_PER_LEAGUE_WIN` (5) extra levels for each Hall of Fame entry (`GAME_STAT_ENTERED_HOF`). This adds to the per-rematch boost (`OW_TRAINER_WINS_PER_LEVEL`). It's in `GetTrainerLevelBonus` in `src/battle_setup.c`.
+- **League levels after the League:** the Elite Four and the Champion (first-run and rematch teams) also get `OW_LEAGUE_LEVELS_PER_LEAGUE_WIN` (5) extra levels per Hall of Fame entry. The list is `IsLeagueTrainer` in `src/battle_setup.c`. The rematch teams are already stronger than the first-run teams, and this adds on top.
+- **Which trainers count:** the trainers listed in `tools/editor/gyms_frlg.json`. `src/data/gym_trainers_frlg.h` is generated from it by `python3 tools/editor/gen_gym_trainers.py`; `make_gym.py` reruns it. If you add or move gym trainers by hand, rerun it.
+
