@@ -1,47 +1,37 @@
-@ Gym type restriction: each gym lobby has a trigger tile in front of the door
-@ to the gym (<Gym>_Lobby_EventScript_TypeCheck). If any party Pokémon lacks
-@ the gym's type, the player is told so and stepped back the way they came.
+@ Gym type restriction: each gym lobby has a gate at 7,3 in front of the door to
+@ the gym. It is open only while every party Pokémon has the gym's type. The lobby
+@ sets it on load and again from a trigger tile in front of the gate
+@ (<Gym>_Lobby_EventScript_TypeCheck), so a team swapped at the PC is re-checked.
 
-EventScript_GymLobbyTurnBack::
+@ VAR_0x8004 = gym type. Sets the gate metatile; VAR_RESULT = TRUE if the party may pass.
+@ Callers outside ON_LOAD must redraw with special DrawWholeMapView.
+EventScript_GymLobbySetGate::
+	specialvar VAR_RESULT, CheckPartyMatchesGymType
+	goto_if_eq VAR_RESULT, FALSE, EventScript_GymLobbyCloseGate
+	setmetatile 7, 3, METATILE_PokemonCenterFrlg_Floor_ShadeLeft, 0
+	return
+
+@ Trigger tile at 7,2, on the gym side of the gate: always opens it, so you can
+@ get back out of the gym with any team
+EventScript_GymLobbyOpenGate::
+	setmetatile 7, 3, METATILE_PokemonCenterFrlg_Floor_ShadeLeft, 0
+	special DrawWholeMapView
+	end
+
+EventScript_GymLobbyCloseGate::
+	setmetatile 7, 3, METATILE_PokemonCenterFrlg_CounterBarrier, 1
+	return
+
+EventScript_GymLobbyWrongTypes::
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_eq VAR_RESULT, DIR_SOUTH, EventScript_GymLobbyWrongTypesLeaving
 	msgbox Text_GymTypeRestriction, MSGBOX_DEFAULT
 	closemessage
-	specialvar VAR_RESULT, GetPlayerFacingDirection
-	switch VAR_RESULT
-	case DIR_NORTH, EventScript_GymLobbyStepBackDown
-	case DIR_SOUTH, EventScript_GymLobbyStepBackUp
-	case DIR_WEST, EventScript_GymLobbyStepBackRight
-	case DIR_EAST, EventScript_GymLobbyStepBackLeft
-	releaseall
-	end
+	return
 
-EventScript_GymLobbyStepBackDown::
-	applymovement LOCALID_PLAYER, Movement_GymLobbyStepBackDown
-	goto EventScript_GymLobbyStepBackDone
-EventScript_GymLobbyStepBackUp::
-	applymovement LOCALID_PLAYER, Movement_GymLobbyStepBackUp
-	goto EventScript_GymLobbyStepBackDone
-EventScript_GymLobbyStepBackRight::
-	applymovement LOCALID_PLAYER, Movement_GymLobbyStepBackRight
-	goto EventScript_GymLobbyStepBackDone
-EventScript_GymLobbyStepBackLeft::
-	applymovement LOCALID_PLAYER, Movement_GymLobbyStepBackLeft
-EventScript_GymLobbyStepBackDone::
-	waitmovement 0
-	releaseall
-	end
-
-Movement_GymLobbyStepBackDown:
-	walk_down
-	step_end
-Movement_GymLobbyStepBackUp:
-	walk_up
-	step_end
-Movement_GymLobbyStepBackRight:
-	walk_right
-	step_end
-Movement_GymLobbyStepBackLeft:
-	walk_left
-	step_end
+@ Walking away from the gate (south): close it quietly
+EventScript_GymLobbyWrongTypesLeaving::
+	return
 
 Text_GymTypeRestriction::
 	.string "Hold it, champ in the making!\p"

@@ -1,5 +1,12 @@
 PewterCity_Gym_Lobby_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, PewterCity_Gym_Lobby_OnLoad
 	.byte 0
+
+@ Gate to the gym (7,3) starts open or closed depending on the party
+PewterCity_Gym_Lobby_OnLoad::
+	setvar VAR_0x8004, TYPE_ROCK
+	call EventScript_GymLobbySetGate
+	end
 
 @ Sells Rock-type TMs with power under 90 (and status moves)
 PewterCity_Gym_Lobby_EventScript_TMClerk::
@@ -50,12 +57,13 @@ PewterCity_Gym_Lobby_TMsHigh::
 	release
 	end
 
-@ Trigger tile: only a party that is all Rock type may go on into the gym
+@ Trigger tile in front of the gate: re-checks the party (e.g. after using the PC)
 PewterCity_Gym_Lobby_EventScript_TypeCheck::
 	lockall
 	setvar VAR_0x8004, TYPE_ROCK
-	specialvar VAR_RESULT, CheckPartyMatchesGymType
-	goto_if_eq VAR_RESULT, FALSE, EventScript_GymLobbyTurnBack
+	call EventScript_GymLobbySetGate
+	special DrawWholeMapView
+	call_if_eq VAR_RESULT, FALSE, EventScript_GymLobbyWrongTypes
 	releaseall
 	end
 
