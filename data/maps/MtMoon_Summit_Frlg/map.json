@@ -27,8 +27,8 @@
       "x": 11,
       "y": 11,
       "elevation": 3,
-      "dest_map": "MAP_MT_MOON_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_MT_MOON_GYM_LOBBY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

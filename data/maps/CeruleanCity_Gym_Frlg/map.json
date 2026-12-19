@@ -3,7 +3,6 @@
   "name": "CeruleanCity_Gym_Frlg",
   "layout": "LAYOUT_CERULEAN_CITY_GYM",
   "music": "MUS_RG_GYM",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_CERULEAN_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -78,22 +77,22 @@
       "x": 7,
       "y": 18,
       "elevation": 3,
-      "dest_map": "MAP_CERULEAN_CITY",
-      "dest_warp_id": "4"
+      "dest_map": "MAP_CERULEAN_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 8,
       "y": 18,
       "elevation": 3,
-      "dest_map": "MAP_CERULEAN_CITY",
-      "dest_warp_id": "4"
+      "dest_map": "MAP_CERULEAN_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 9,
       "y": 18,
       "elevation": 3,
-      "dest_map": "MAP_CERULEAN_CITY",
-      "dest_warp_id": "4"
+      "dest_map": "MAP_CERULEAN_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
@@ -114,5 +113,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CeruleanCity_Gym_EventScript_GymStatue"
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

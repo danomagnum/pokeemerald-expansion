@@ -207,8 +207,8 @@
       "x": 19,
       "y": 39,
       "elevation": 3,
-      "dest_map": "MAP_VERMILION_CITY_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_VERMILION_CITY_GYM_LOBBY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

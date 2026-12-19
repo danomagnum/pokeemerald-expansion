@@ -200,8 +200,8 @@
       "x": 84,
       "y": 19,
       "elevation": 3,
-      "dest_map": "MAP_ROUTE20_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_ROUTE20_GYM_LOBBY",
+      "dest_warp_id": "0"
     },
     {
       "x": 51,

@@ -1,16 +1,5 @@
 SaffronCity_Dojo_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, SaffronCity_Dojo_OnFrame_TypeCheck
 	.byte 0
-
-@ Fighting gym: runs once each time you enter (VAR_TEMP_F resets on every map change)
-SaffronCity_Dojo_OnFrame_TypeCheck:
-	map_script_2 VAR_TEMP_F, 0, SaffronCity_Dojo_EventScript_TypeCheck
-	.2byte 0
-
-SaffronCity_Dojo_EventScript_TypeCheck::
-	setvar VAR_TEMP_F, 1
-	check_gym_type TYPE_FIGHTING
-	end
 
 SaffronCity_Dojo_EventScript_TriggerMasterBattleLeft::
 	lockall

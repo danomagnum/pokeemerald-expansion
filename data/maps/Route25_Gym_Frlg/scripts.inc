@@ -1,16 +1,5 @@
 Route25_Gym_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route25_Gym_OnFrame_TypeCheck
 	.byte 0
-
-@ Runs once each time you enter (VAR_TEMP_F resets on every map change)
-Route25_Gym_OnFrame_TypeCheck:
-	map_script_2 VAR_TEMP_F, 0, Route25_Gym_EventScript_TypeCheck
-	.2byte 0
-
-Route25_Gym_EventScript_TypeCheck::
-	setvar VAR_TEMP_F, 1
-	check_gym_type TYPE_DARK
-	end
 
 @ Dark gym: DUSKBADGE (FLAG_BADGE17_GET) and TM46
 Route25_Gym_EventScript_Vance::

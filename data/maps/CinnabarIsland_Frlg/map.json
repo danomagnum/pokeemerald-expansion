@@ -97,8 +97,8 @@
       "x": 20,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_CINNABAR_ISLAND_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_CINNABAR_ISLAND_GYM_LOBBY",
+      "dest_warp_id": "0"
     },
     {
       "x": 8,

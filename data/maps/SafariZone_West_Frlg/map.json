@@ -154,8 +154,8 @@
       "x": 43,
       "y": 16,
       "elevation": 3,
-      "dest_map": "MAP_SAFARI_ZONE_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_SAFARI_ZONE_GYM_LOBBY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

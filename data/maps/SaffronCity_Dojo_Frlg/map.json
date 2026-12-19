@@ -3,7 +3,6 @@
   "name": "SaffronCity_Dojo_Frlg",
   "layout": "LAYOUT_SAFFRON_CITY_DOJO",
   "music": "MUS_RG_PEWTER",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_SAFFRON_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -121,22 +120,22 @@
       "x": 5,
       "y": 14,
       "elevation": 3,
-      "dest_map": "MAP_SAFFRON_CITY",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_SAFFRON_CITY_DOJO_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 6,
       "y": 14,
       "elevation": 3,
-      "dest_map": "MAP_SAFFRON_CITY",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_SAFFRON_CITY_DOJO_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 7,
       "y": 14,
       "elevation": 3,
-      "dest_map": "MAP_SAFFRON_CITY",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_SAFFRON_CITY_DOJO_LOBBY",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
@@ -192,5 +191,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SaffronCity_Dojo_EventScript_RightScroll"
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

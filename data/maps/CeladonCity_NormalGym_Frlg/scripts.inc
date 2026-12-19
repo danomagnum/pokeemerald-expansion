@@ -1,16 +1,5 @@
 CeladonCity_NormalGym_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, CeladonCity_NormalGym_OnFrame_TypeCheck
 	.byte 0
-
-@ Runs once each time you enter (VAR_TEMP_F resets on every map change)
-CeladonCity_NormalGym_OnFrame_TypeCheck:
-	map_script_2 VAR_TEMP_F, 0, CeladonCity_NormalGym_EventScript_TypeCheck
-	.2byte 0
-
-CeladonCity_NormalGym_EventScript_TypeCheck::
-	setvar VAR_TEMP_F, 1
-	check_gym_type TYPE_NORMAL
-	end
 
 @ Normal gym: PLAZABADGE (FLAG_BADGE10_GET) and TM42
 CeladonCity_NormalGym_EventScript_Duncan::

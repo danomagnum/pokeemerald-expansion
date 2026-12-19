@@ -139,10 +139,10 @@ enum PartyBattleOrder
 
 enum BagCounts
 {
-    BAG_ITEMS_COUNT = 30,
+    BAG_ITEMS_COUNT = 120, // was 30; room for the 92 gym lobby prizes and more
     BAG_KEYITEMS_COUNT = 30,
     BAG_POKEBALLS_COUNT = 16,
-    BAG_TMHM_COUNT = 64,
+    BAG_TMHM_COUNT = 248, // was 64; every TM (240) and HM (8), see moddocs
     BAG_BERRIES_COUNT = 46,
 };
 

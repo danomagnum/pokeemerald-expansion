@@ -624,7 +624,8 @@
     "NavelRock_Down10",
     "NavelRock_Down11",
     "NavelRock_Bottom",
-    "TrainerHill_Elevator"
+    "TrainerHill_Elevator",
+    "GymLobby_Template_Frlg"
   ],
   "gMapGroup_IndoorRoute104Prototype": [
     "Route104_Prototype",
@@ -795,7 +796,9 @@
     "SixIsland_AlteringCave_Frlg",
     "SafariZone_Gym_Frlg",
     "MtMoon_Summit_Frlg",
-    "MtMoon_Gym_Frlg"
+    "MtMoon_Gym_Frlg",
+    "MtMoon_Gym_Lobby_Frlg",
+    "SafariZone_Gym_Lobby_Frlg"
   ],
   "gMapGroup_SpecialArea_Frlg": [
     "NavelRock_Exterior_Frlg",
@@ -936,7 +939,9 @@
     "ViridianCity_Mart_Frlg",
     "ViridianCity_PokemonCenter_1F_Frlg",
     "ViridianCity_PokemonCenter_2F_Frlg",
-    "ViridianForest_Gym_Frlg"
+    "ViridianForest_Gym_Frlg",
+    "ViridianForest_Gym_Lobby_Frlg",
+    "ViridianCity_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorPewter_Frlg": [
     "PewterCity_Museum_1F_Frlg",
@@ -946,7 +951,8 @@
     "PewterCity_House1_Frlg",
     "PewterCity_PokemonCenter_1F_Frlg",
     "PewterCity_PokemonCenter_2F_Frlg",
-    "PewterCity_House2_Frlg"
+    "PewterCity_House2_Frlg",
+    "PewterCity_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorCerulean_Frlg": [
     "CeruleanCity_House1_Frlg",
@@ -958,7 +964,8 @@
     "CeruleanCity_BikeShop_Frlg",
     "CeruleanCity_Mart_Frlg",
     "CeruleanCity_House4_Frlg",
-    "CeruleanCity_House5_Frlg"
+    "CeruleanCity_House5_Frlg",
+    "CeruleanCity_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorLavender_Frlg": [
     "LavenderTown_PokemonCenter_1F_Frlg",
@@ -967,7 +974,8 @@
     "LavenderTown_House1_Frlg",
     "LavenderTown_House2_Frlg",
     "LavenderTown_Mart_Frlg",
-    "LavenderTown_Gym_Frlg"
+    "LavenderTown_Gym_Frlg",
+    "LavenderTown_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorVermilion_Frlg": [
     "VermilionCity_House1_Frlg",
@@ -978,7 +986,9 @@
     "VermilionCity_Mart_Frlg",
     "VermilionCity_Gym_Frlg",
     "VermilionCity_House3_Frlg",
-    "VermilionCity_SteelGym_Frlg"
+    "VermilionCity_SteelGym_Frlg",
+    "VermilionCity_SteelGym_Lobby_Frlg",
+    "VermilionCity_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorCeladon_Frlg": [
     "CeladonCity_DepartmentStore_1F_Frlg",
@@ -1001,7 +1011,9 @@
     "CeladonCity_Restaurant_Frlg",
     "CeladonCity_House1_Frlg",
     "CeladonCity_Hotel_Frlg",
-    "CeladonCity_NormalGym_Frlg"
+    "CeladonCity_NormalGym_Frlg",
+    "CeladonCity_Gym_Lobby_Frlg",
+    "CeladonCity_NormalGym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorFuchsia_Frlg": [
     "FuchsiaCity_SafariZone_Entrance_Frlg",
@@ -1018,7 +1030,11 @@
     "Route20_Gym_Frlg",
     "Route25_Gym_Frlg",
     "Route20_PokemonCenter_1F_Frlg",
-    "Route20_PokemonCenter_2F_Frlg"
+    "Route20_PokemonCenter_2F_Frlg",
+    "Route25_Gym_Lobby_Frlg",
+    "Route13_Gym_Lobby_Frlg",
+    "FuchsiaCity_Gym_Lobby_Frlg",
+    "Route20_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorCinnabar_Frlg": [
     "CinnabarIsland_Gym_Frlg",
@@ -1028,7 +1044,8 @@
     "CinnabarIsland_PokemonLab_ExperimentRoom_Frlg",
     "CinnabarIsland_PokemonCenter_1F_Frlg",
     "CinnabarIsland_PokemonCenter_2F_Frlg",
-    "CinnabarIsland_Mart_Frlg"
+    "CinnabarIsland_Mart_Frlg",
+    "CinnabarIsland_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorIndigoPlateau_Frlg": [
     "IndigoPlateau_PokemonCenter_1F_Frlg",
@@ -1044,7 +1061,9 @@
     "SaffronCity_PokemonCenter_1F_Frlg",
     "SaffronCity_PokemonCenter_2F_Frlg",
     "SaffronCity_MrPsychicsHouse_Frlg",
-    "SaffronCity_PokemonTrainerFanClub_Frlg"
+    "SaffronCity_PokemonTrainerFanClub_Frlg",
+    "SaffronCity_Dojo_Lobby_Frlg",
+    "SaffronCity_Gym_Lobby_Frlg"
   ],
   "gMapGroup_IndoorRoute2_Frlg": [
     "Route2_ViridianForest_SouthEntrance_Frlg",

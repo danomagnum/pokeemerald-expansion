@@ -133,21 +133,21 @@
       "x": 6,
       "y": 21,
       "elevation": 3,
-      "dest_map": "MAP_MT_MOON_SUMMIT_FRLG",
+      "dest_map": "MAP_MT_MOON_GYM_LOBBY",
       "dest_warp_id": "1"
     },
     {
       "x": 7,
       "y": 21,
       "elevation": 3,
-      "dest_map": "MAP_MT_MOON_SUMMIT_FRLG",
+      "dest_map": "MAP_MT_MOON_GYM_LOBBY",
       "dest_warp_id": "1"
     },
     {
       "x": 8,
       "y": 21,
       "elevation": 3,
-      "dest_map": "MAP_MT_MOON_SUMMIT_FRLG",
+      "dest_map": "MAP_MT_MOON_GYM_LOBBY",
       "dest_warp_id": "1"
     }
   ],

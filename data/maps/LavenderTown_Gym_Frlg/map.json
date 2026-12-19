@@ -133,22 +133,22 @@
       "x": 6,
       "y": 21,
       "elevation": 3,
-      "dest_map": "MAP_LAVENDER_TOWN",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_LAVENDER_TOWN_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 7,
       "y": 21,
       "elevation": 3,
-      "dest_map": "MAP_LAVENDER_TOWN",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_LAVENDER_TOWN_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 8,
       "y": 21,
       "elevation": 3,
-      "dest_map": "MAP_LAVENDER_TOWN",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_LAVENDER_TOWN_GYM_LOBBY",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

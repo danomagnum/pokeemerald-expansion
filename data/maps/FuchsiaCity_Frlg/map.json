@@ -289,8 +289,8 @@
       "x": 9,
       "y": 32,
       "elevation": 0,
-      "dest_map": "MAP_FUCHSIA_CITY_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_FUCHSIA_CITY_GYM_LOBBY",
+      "dest_warp_id": "0"
     },
     {
       "x": 14,

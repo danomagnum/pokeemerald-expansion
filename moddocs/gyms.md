@@ -1,6 +1,6 @@
 # Gyms
 
-This mod has one gym per type, 18 in all. Every gym is type-locked: when you walk in, you're sent back out unless every Pokémon in your party has the gym's type as one of its types (`check_gym_type` in each gym's `scripts.inc`). Any 8 badges are enough to get past the Route 22/23 badge guards to the Pokémon League.
+This mod has one gym per type, 18 in all. Every gym is type-locked. Each gym has a lobby in front of it, and a tile in the lobby turns you back unless every Pokémon in your party has the gym's type as one of its types (see Gym lobbies below). Any 8 badges are enough to get past the Route 22/23 badge guards to the Pokémon League.
 
 | Badge | Type | Location | Leader | Badge name | Map |
 |---|---|---|---|---|---|
@@ -35,7 +35,50 @@ This mod has one gym per type, 18 in all. Every gym is type-locked: when you wal
 - **Editor:** gym trainers are grouped by gym in `tools/editor/gyms_frlg.json`.
 - **Badge requirements removed:** the Viridian Gym is open from the start, and every Pokémon obeys regardless of badges.
 
-## Trainer card
+## Gym lobbies
+
+Every gym has a lobby between the overworld door and the gym itself, made from a copy of `GymLobby_Template_Frlg` and named after the gym map (`PewterCity_Gym_Lobby_Frlg` and so on). The overworld door leads to lobby warp 0, which leads back out. Lobby warp 1 leads into the gym, and the gym's door leads back to lobby warp 1.
+
+- **Type check:** a trigger tile in each lobby (`<Gym>_Lobby_EventScript_TypeCheck`, `VAR_TEMP_1`) checks your party. If any Pokémon lacks the gym's type, you get the gym guide's message and are stepped back one tile the way you came (`EventScript_GymLobbyTurnBack` in `data/scripts/gym_type_restriction.inc`). The gyms themselves no longer check.
+- **PC:** each lobby has a PC (a bg event running `EventScript_PC`), so you can swap teams before the check tile.
+- **TM clerks:** every lobby has two clerks at 0,0. `<Gym>_Lobby_EventScript_TMClerk` sells the gym type's TMs with power under 90, plus its status-move TMs. `<Gym>_Lobby_EventScript_TMClerkHigh` sells the ones with power 90 or more, but only once you have that gym's badge. HMs aren't sold. The split is `HIGH` in `nocommit/lobby_tm_clerks.py`.
+- **Lobby trainers:** 92 in all, 5 per lobby and 6 in the Cinnabar and Viridian lobbies. Their Pokémon have the gym's type, at about the level of that gym in the original game. Each one gives a held item on your first win, and you can battle them again afterwards like any other trainer. The items are the 92 "other" held items, ranked from weakest to strongest and handed out from the earliest gym to the latest. The Items pocket holds 120 different items (`BAG_ITEMS_COUNT`, raised from 30), and a full pocket would still lose the item.
+- **Post-League boost:** the lobby trainers are listed in `tools/editor/gyms_frlg.json` as "<gym> lobby" groups, so they also get the +5 levels per Hall of Fame entry.
+- **Placement:** in every lobby the trainers are at 0,0, warp 0 at 0,0, warp 1 at 1,0, the check tile at 2,0 and the PC at 3,0, ready to place in Porymap.
+- **Trainer limit:** `MAX_TRAINERS_COUNT_FRLG` went from 768 to 832 to make room (779 used). This moves the trainer and system flags, so saves from before this change won't load correctly.
+- **Generator:** `nocommit/make_gym_lobbies.py` made all of this in one run. `make_gym.py` doesn't make a lobby for a new gym.
+
+| Lobby | Type | Levels | Trainers | Items (in trainer order) |
+|---|---|---|---|---|
+| `ViridianForest_Gym_Lobby_Frlg` | Bug | 9–11 | 5 Bug Catchers | Pure Incense, Cleanse Tag, Smoke Ball, Luck Incense, Amulet Coin |
+| `PewterCity_Gym_Lobby_Frlg` | Rock | 11–13 | 5 Hikers | Everstone, Soothe Bell, Full Incense, Lagging Tail, Iron Ball |
+| `MtMoon_Gym_Lobby_Frlg` | Fairy | 13–15 | 5 Picnickers | Ring Target, Sticky Barb, Berserk Gene, Destiny Knot, Float Stone |
+| `CeruleanCity_Gym_Lobby_Frlg` | Water | 18–20 | 5 Fishermans | Snowball, Absorb Bulb, Cell Battery, Luminous Moss, Berry Juice |
+| `Route25_Gym_Lobby_Frlg` | Dark | 20–22 | 5 Cue Balls | Protective Pads, Room Service, Shed Shell, Big Root, Binding Band |
+| `VermilionCity_SteelGym_Lobby_Frlg` | Steel | 22–24 | 5 Scientists | Grip Claw, Leek, Lucky Punch, Metal Powder, Quick Powder |
+| `VermilionCity_Gym_Lobby_Frlg` | Electric | 23–25 | 5 Rockers | Deep Sea Scale, Deep Sea Tooth, Light Ball, Thick Club, Soul Dew |
+| `LavenderTown_Gym_Lobby_Frlg` | Ghost | 25–27 | 5 Channelers | Cornerstone Mask, Wellspring Mask, Hearthflame Mask, Bright Powder, Lax Incense |
+| `CeladonCity_Gym_Lobby_Frlg` | Grass | 27–29 | 5 Aroma Ladys | Zoom Lens, Wide Lens, Metronome, Quick Claw, King's Rock |
+| `CeladonCity_NormalGym_Lobby_Frlg` | Normal | 29–31 | 5 Gentlemans | Razor Fang, Razor Claw, Scope Lens, Focus Band, Shell Bell |
+| `Route13_Gym_Lobby_Frlg` | Flying | 32–34 | 5 Bird Keepers | Mental Herb, White Herb, Power Herb, Mirror Herb, Damp Rock |
+| `FuchsiaCity_Gym_Lobby_Frlg` | Poison | 36–38 | 5 Tamers | Heat Rock, Smooth Rock, Icy Rock, Electric Seed, Psychic Seed |
+| `SaffronCity_Dojo_Lobby_Frlg` | Fighting | 37–39 | 5 Crush Girls | Misty Seed, Grassy Seed, Terrain Extender, Light Clay, Utility Umbrella |
+| `SaffronCity_Gym_Lobby_Frlg` | Psychic | 39–41 | 5 Psychics | Exp. Share, Lucky Egg, Safety Goggles, Covert Cloak, Clear Amulet |
+| `SafariZone_Gym_Lobby_Frlg` | Dragon | 40–42 | 5 Cooltrainers | Ability Shield, Punching Glove, Throat Spray, Blunder Policy, Eject Pack |
+| `Route20_Gym_Lobby_Frlg` | Ice | 42–44 | 5 Cooltrainers | Eject Button, Red Card, Air Balloon, Heavy-Duty Boots, Booster Energy |
+| `CinnabarIsland_Gym_Lobby_Frlg` | Fire | 44–46 | 6 Burglars | Black Sludge, Rocky Helmet, Muscle Band, Wise Glasses, Loaded Dice, Expert Belt |
+| `ViridianCity_Gym_Lobby_Frlg` | Ground | 46–48 | 6 Ruin Maniacs | Leftovers, Eviolite, Assault Vest, Weakness Policy, Focus Sash, Life Orb |
+
+## TMs
+
+There are 240 TMs. TM01–TM50 are the original Gen 3 TMs, kept so that gym rewards and item balls still give the same moves. TM51–TM240 are the 190 Scarlet and Violet TM moves that weren't already a TM or HM, in alphabetical order (`FOREACH_TM` in `include/constants/tms_hms.h`). Surf, Fly and Waterfall stay HMs.
+
+- **Learnsets:** the build regenerates which Pokémon can learn each TM from `tms_hms.h`, so the new TMs work with no other changes.
+- **Item ids:** TM101–TM240 use item ids after the last existing item, so no other item's id changed (`include/constants/items.h`).
+- **Prices:** new TMs cost ₽3,000 under 70 power or for status moves, ₽5,000 for 70–85 power and ₽10,000 for 90 or more. TM01–TM50 stay at ₽3,000.
+- **TM pocket:** `BAG_TMHM_COUNT` is 248, enough for every TM and HM. To fit that in the save, `FREE_MYSTERY_EVENT_BUFFERS` is TRUE in `include/config/save.h`, which drops Mystery Event (e-Reader and link scripts) support.
+- **Generator:** `nocommit/add_gen9_tms.py`.
+
 
 The badge strip on the front of the trainer card shows all 18 badges as the battle type icons, in type chart order (Normal, Fire, Water, Grass, Electric, Ice, Fighting, Poison, Ground, Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy). Badges you have are in color; missing ones are grey. The code is in `src/trainer_card.c` (`sTypeBadges`, `CreateTypeBadgeIcons`).
 

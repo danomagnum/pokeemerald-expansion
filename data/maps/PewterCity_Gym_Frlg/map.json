@@ -3,7 +3,6 @@
   "name": "PewterCity_Gym_Frlg",
   "layout": "LAYOUT_PEWTER_CITY_GYM",
   "music": "MUS_RG_GYM",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_PEWTER_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -64,22 +63,22 @@
       "x": 5,
       "y": 14,
       "elevation": 3,
-      "dest_map": "MAP_PEWTER_CITY",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_PEWTER_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 6,
       "y": 14,
       "elevation": 3,
-      "dest_map": "MAP_PEWTER_CITY",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_PEWTER_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 7,
       "y": 14,
       "elevation": 3,
-      "dest_map": "MAP_PEWTER_CITY",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_PEWTER_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
@@ -100,5 +99,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "PewterCity_Gym_EventScript_GymStatue"
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

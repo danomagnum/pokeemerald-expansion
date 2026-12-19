@@ -147,22 +147,22 @@
       "x": 13,
       "y": 23,
       "elevation": 3,
-      "dest_map": "MAP_SAFFRON_CITY",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_SAFFRON_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 14,
       "y": 23,
       "elevation": 3,
-      "dest_map": "MAP_SAFFRON_CITY",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_SAFFRON_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     },
     {
       "x": 15,
       "y": 23,
       "elevation": 3,
-      "dest_map": "MAP_SAFFRON_CITY",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_SAFFRON_CITY_GYM_LOBBY",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

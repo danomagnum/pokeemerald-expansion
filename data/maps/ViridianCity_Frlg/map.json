@@ -166,8 +166,8 @@
       "x": 36,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_VIRIDIAN_CITY_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_VIRIDIAN_CITY_GYM_LOBBY",
+      "dest_warp_id": "0"
     },
     {
       "x": 25,

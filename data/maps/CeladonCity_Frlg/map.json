@@ -281,8 +281,8 @@
       "x": 11,
       "y": 30,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_CELADON_CITY_GYM_LOBBY",
+      "dest_warp_id": "0"
     },
     {
       "x": 37,
@@ -330,8 +330,8 @@
       "x": 47,
       "y": 21,
       "elevation": 3,
-      "dest_map": "MAP_CELADON_CITY_NORMAL_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_CELADON_CITY_NORMAL_GYM_LOBBY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -121,8 +121,8 @@
       "x": 28,
       "y": 10,
       "elevation": 3,
-      "dest_map": "MAP_LAVENDER_TOWN_GYM",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_LAVENDER_TOWN_GYM_LOBBY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
