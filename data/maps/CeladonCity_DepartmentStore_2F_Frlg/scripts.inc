@@ -38,6 +38,46 @@ CeladonCity_DepartmentStore_2F_Items::
 	release
 	end
 
+CeladonCity_DepartmentStore_2F_EventScript_ClerkBalls::
+	lock
+	faceplayer
+	msgbox CeladonCity_DepartmentStore_2F_Text_BallClerkHello
+	message CeladonCity_DepartmentStore_2F_Text_BallClerkHandle
+	waitmessage
+	pokemart CeladonCity_DepartmentStore_2F_Balls
+	msgbox CeladonCity_DepartmentStore_2F_Text_BallClerkBye
+	release
+	end
+
+CeladonCity_DepartmentStore_2F_Text_BallClerkHello::
+	.string "Here to check out my balls?\n"
+	.string "Everyone loves them.$"
+
+CeladonCity_DepartmentStore_2F_Text_BallClerkHandle::
+	.string "So, which balls can I put\n"
+	.string "in your hands today?$"
+
+CeladonCity_DepartmentStore_2F_Text_BallClerkBye::
+	.string "Come back anytime you want\n"
+	.string "to check out my balls again!$"
+
+	.align 2
+@ Special Poke Balls (prices in src/data/items.h)
+CeladonCity_DepartmentStore_2F_Balls::
+	.2byte ITEM_NET_BALL
+	.2byte ITEM_NEST_BALL
+	.2byte ITEM_DIVE_BALL
+	.2byte ITEM_DUSK_BALL
+	.2byte ITEM_QUICK_BALL
+	.2byte ITEM_TIMER_BALL
+	.2byte ITEM_REPEAT_BALL
+	.2byte ITEM_HEAL_BALL
+	.2byte ITEM_LUXURY_BALL
+	.2byte ITEM_PREMIER_BALL
+	.2byte ITEM_NONE
+	release
+	end
+
 CeladonCity_DepartmentStore_2F_EventScript_ClerkTMs::
 	lock
 	faceplayer

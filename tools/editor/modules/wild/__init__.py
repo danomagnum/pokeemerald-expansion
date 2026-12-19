@@ -159,6 +159,13 @@ def validate(data):
         return ['Data must have a "maps" list for %s' % ' and '.join(VERSIONS)]
     for version in VERSIONS:
         labels = set()
+        per_map = {}
+        for entry in data[version]['maps']:
+            per_map.setdefault(entry.get('map'), []).append(entry.get('label'))
+        for name, labs in per_map.items():
+            if len(labs) > 1 and name != 'MAP_SIX_ISLAND_ALTERING_CAVE':
+                errors.append('%s %s: listed %d times (%s); the game only uses the first, so merge them'
+                              % (version, name, len(labs), ', '.join(labs)))
         for entry in data[version]['maps']:
             name = entry.get('map')
             if name not in map_ids:
