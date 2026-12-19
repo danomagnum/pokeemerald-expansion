@@ -75,6 +75,7 @@ There are 240 TMs. TM01–TM50 are the original Gen 3 TMs, kept so that gym rewa
 
 - **Learnsets:** the build regenerates which Pokémon can learn each TM from `tms_hms.h`, so the new TMs work with no other changes.
 - **Item ids:** TM101–TM240 use item ids after the last existing item, so no other item's id changed (`include/constants/items.h`).
+- **Single use:** `I_REUSABLE_TMS` is FALSE in `include/config/item.h`, so a TM is used up when taught. You can buy more from the lobby clerks.
 - **Prices:** new TMs cost ₽3,000 under 70 power or for status moves, ₽5,000 for 70–85 power and ₽10,000 for 90 or more. TM01–TM50 stay at ₽3,000.
 - **TM pocket:** `BAG_TMHM_COUNT` is 248, enough for every TM and HM. To fit that in the save, `FREE_MYSTERY_EVENT_BUFFERS` is TRUE in `include/config/save.h`, which drops Mystery Event (e-Reader and link scripts) support.
 - **Generator:** `nocommit/add_gen9_tms.py`.
